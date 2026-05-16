@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Thanh Toán</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        body{
+            background:#0f172a;
+            color:white;
+            font-family:Arial, sans-serif;
+        }
+
+        /* Header */
+        .checkout-header{
+            background:
+                linear-gradient(rgba(15,23,42,0.88),rgba(15,23,42,0.94)),
+                url("https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1600&auto=format&fit=crop");
+            background-size:cover;
+            background-position:center;
+            padding:55px 20px;
+            text-align:center;
+            border-bottom:3px solid #38bdf8;
+        }
+
+        .checkout-header h1{
+            color:#38bdf8;
+            font-size:42px;
+            font-weight:900;
+            margin:0;
+            text-shadow:0 0 18px rgba(56,189,248,0.5);
+        }
+
+        .checkout-header p{
+            color:#cbd5e1;
+            margin-top:12px;
+            font-size:17px;
+        }
+
+        /* Navbar */
+        .navbar{
+            box-shadow:0 4px 15px rgba(0,0,0,0.35);
+        }
+
+        .navbar-brand{
+            color:#38bdf8 !important;
+            font-weight:bold;
+        }
+
+        .nav-link:hover{
+            color:#38bdf8 !important;
+        }
+
+        /* Main */
+        .checkout-section{
+            padding:45px 0;
+        }
+
+        .checkout-box{
+            max-width:1050px;
+            margin:0 auto;
+            background:#1e293b;
+            border-radius:22px;
+            padding:30px;
+            box-shadow:0 0 28px rgba(0,0,0,0.45);
+            border:1px solid rgba(56,189,248,0.12);
+        }
+
+        .product-preview{
+            background:#020617;
+            border-radius:18px;
+            padding:22px;
+            height:100%;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+        }
+
+        .product-image{
+            width:100%;
+            height:330px;
+            object-fit:cover;
+            border-radius:16px;
+            box-shadow:0 0 20px rgba(0,0,0,0.45);
+        }
+
+        .product-info-small{
+            margin-top:20px;
+            background:#0f172a;
+            padding:18px;
+            border-radius:14px;
+            border:1px solid #334155;
+        }
+
+        .product-info-small h5{
+            color:#38bdf8;
+            font-weight:bold;
+            margin-bottom:8px;
+        }
+
+        .product-info-small p{
+            color:#22c55e;
+            font-weight:bold;
+            font-size:20px;
+            margin:0;
+        }
+
+        .checkout-form{
+            padding:10px 5px;
+        }
+
+        .checkout-title{
+            color:#38bdf8;
+            font-size:30px;
+            font-weight:900;
+            margin-bottom:8px;
+        }
+
+        .checkout-price{
+            color:#22c55e;
+            font-size:26px;
+            font-weight:bold;
+            margin-bottom:20px;
+        }
+
+        .form-title{
+            font-size:22px;
+            font-weight:bold;
+            margin-bottom:20px;
+        }
+
+        .form-label{
+            font-weight:bold;
+            color:#e5e7eb;
+        }
+
+        .custom-input{
+            background:#334155;
+            border:1px solid #475569;
+            color:white;
+            padding:12px;
+            border-radius:10px;
+        }
+
+        .custom-input:focus{
+            background:#475569;
+            color:white;
+            border-color:#38bdf8;
+            box-shadow:0 0 0 0.15rem rgba(56,189,248,0.25);
+        }
+
+        .custom-input::placeholder{
+            color:#cbd5e1;
+        }
+
+        .buy-btn{
+            background:#2563eb;
+            border:none;
+            padding:12px;
+            font-size:16px;
+            font-weight:bold;
+            border-radius:10px;
+            transition:0.3s;
+        }
+
+        .buy-btn:hover{
+            background:#1d4ed8;
+            box-shadow:0 0 18px rgba(37,99,235,0.5);
+        }
+
+        .back-btn{
+            background:#475569;
+            border:none;
+            padding:12px;
+            font-size:16px;
+            font-weight:bold;
+            border-radius:10px;
+            color:white;
+            text-decoration:none;
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            transition:0.3s;
+        }
+
+        .back-btn:hover{
+            background:#64748b;
+            color:white;
+        }
+
+        .checkout-note{
+            margin-top:18px;
+            background:#0f172a;
+            padding:15px;
+            border-radius:12px;
+            color:#cbd5e1;
+            border:1px solid #334155;
+            font-size:15px;
+        }
+
+        .checkout-note i{
+            color:#38bdf8;
+        }
+
+        /* Footer */
+        footer{
+            background:#020617;
+            color:white;
+            border-top:3px solid #38bdf8;
+        }
+
+        .footer-logo{
+            color:#38bdf8;
+            font-weight:900;
+        }
+
+        .footer-bottom{
+            color:#94a3b8;
+            font-size:14px;
+        }
+
+        @media(max-width:768px){
+
+            .checkout-header h1{
+                font-size:30px;
+            }
+
+            .checkout-box{
+                padding:22px;
+            }
+
+            .product-image{
+                height:250px;
+            }
+
+            .checkout-title{
+                font-size:25px;
+                margin-top:20px;
+            }
+
+            .checkout-price{
+                font-size:23px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="checkout-header">
+
+    <div class="container">
+
+        <h1>
+            <i class="bi bi-credit-card-fill"></i>
+            THANH TOÁN SẢN PHẨM
+        </h1>
+
+        <p>
+            Kiểm tra thông tin sản phẩm và hoàn tất đơn hàng của bạn
+        </p>
+
+    </div>
+
+</header>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand"
+           href="index.html">
+
+            <i class="bi bi-cpu-fill"></i>
+            GEAR SHOP
+
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="menu">
+
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="index.html">
+
+                        Trang Chủ
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="index.html#products">
+
+                        Sản Phẩm
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="contact.html">
+
+                        Liên Hệ
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+            <a href="cart.html"
+               class="btn btn-danger">
+
+                <i class="bi bi-cart-fill"></i>
+                Giỏ Hàng
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- Main -->
+<section class="checkout-section">
+
+    <div class="container">
+
+        <div class="checkout-box">
+
+            <div class="row g-4 align-items-center">
+
+                <!-- Product Preview -->
+                <div class="col-lg-5">
+
+                    <div class="product-preview">
+
+                        <img id="product-image"
+                             class="product-image"
+                             alt="Hình sản phẩm">
+
+                        <div class="product-info-small">
+
+                            <h5 id="small-product-name">
+
+                            </h5>
+
+                            <p id="small-product-price">
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Checkout Form -->
+                <div class="col-lg-7">
+
+                    <div class="checkout-form">
+
+                        <h2 id="product-name"
+                            class="checkout-title">
+                        </h2>
+
+                        <p id="product-price"
+                           class="checkout-price">
+                        </p>
+
+                        <hr class="text-secondary">
+
+                        <h4 class="form-title">
+                            <i class="bi bi-person-lines-fill text-info"></i>
+                            Thông Tin Người Mua
+                        </h4>
+
+                        <form onsubmit="completeOrder(event)">
+
+                            <div class="row">
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label">
+                                        Họ và tên
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control custom-input"
+                                           placeholder="Nhập họ tên"
+                                           required>
+
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+
+                                    <label class="form-label">
+                                        Số điện thoại
+                                    </label>
+
+                                    <input type="text"
+                                           class="form-control custom-input"
+                                           placeholder="Nhập số điện thoại"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    Email
+                                </label>
+
+                                <input type="email"
+                                       class="form-control custom-input"
+                                       placeholder="Nhập email">
+
+                            </div>
+
+                            <div class="mb-4">
+
+                                <label class="form-label">
+                                    Địa chỉ giao hàng
+                                </label>
+
+                                <textarea class="form-control custom-input"
+                                          rows="4"
+                                          placeholder="Nhập địa chỉ giao hàng"
+                                          required></textarea>
+
+                            </div>
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+
+                                    <a href="javascript:history.back()"
+                                       class="back-btn w-100">
+
+                                        <i class="bi bi-arrow-left-circle me-2"></i>
+                                        Quay Lại
+
+                                    </a>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <button type="submit"
+                                            class="btn buy-btn text-white w-100">
+
+                                        <i class="bi bi-bag-check-fill"></i>
+                                        Xác Nhận Mua Hàng
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                        <div class="checkout-note">
+
+                            <i class="bi bi-shield-check"></i>
+                            Đơn hàng sẽ được xác nhận sau khi nhân viên liên hệ lại với bạn.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="py-4 text-center">
+
+    <div class="container">
+
+        <h5 class="footer-logo">
+            <i class="bi bi-cpu-fill"></i>
+            Gaming Gear Shop
+        </h5>
+
+        <p class="mb-2">
+            Thiết bị gaming chuyên nghiệp dành cho game thủ
+        </p>
+
+        <div class="footer-bottom">
+            © 2026 Gaming Gear Shop. All rights reserved.
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    const product =
+        JSON.parse(localStorage.getItem("buyNow"));
+
+    const checkoutBox =
+        document.querySelector(".checkout-box");
+
+    if(product){
+
+        document.getElementById("product-image").src =
+            product.image;
+
+        document.getElementById("product-name").innerText =
+            product.name;
+
+        document.getElementById("product-price").innerText =
+            "Giá: $" + product.price;
+
+        document.getElementById("small-product-name").innerText =
+            product.name;
+
+        document.getElementById("small-product-price").innerText =
+            "$" + product.price;
+
+    }else{
+
+        checkoutBox.innerHTML = `
+
+            <div class="text-center p-5">
+
+                <h2 class="text-warning mb-4">
+                    Không có sản phẩm để thanh toán
+                </h2>
+
+                <a href="index.html"
+                   class="btn btn-primary">
+
+                    Quay lại trang chủ
+
+                </a>
+
+            </div>
+
+        `;
+
+    }
+
+    function completeOrder(event){
+
+        event.preventDefault();
+
+        alert("Đặt hàng thành công!");
+
+        localStorage.removeItem("buyNow");
+
+        window.location.href = "index.html";
+
+    }
+
+</script>
+
+</body>
+
+</html>

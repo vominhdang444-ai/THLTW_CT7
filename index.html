@@ -1,0 +1,1150 @@
+<!-- =========================
+FILE: index.html
+========================= -->
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Gaming Gear Shop</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        body{
+            background:#0f172a;
+            color:white;
+            font-family:Arial, sans-serif;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .gaming-header{
+            background:
+                linear-gradient(rgba(15,23,42,0.86),rgba(15,23,42,0.92)),
+                url("https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1600&auto=format&fit=crop");
+            background-size:cover;
+            background-position:center;
+            padding:90px 20px;
+            text-align:center;
+            border-bottom:3px solid #38bdf8;
+        }
+
+        .gaming-header .header-badge{
+            display:inline-block;
+            background:rgba(56,189,248,0.15);
+            color:#38bdf8;
+            padding:8px 18px;
+            border-radius:30px;
+            font-weight:bold;
+            margin-bottom:18px;
+            border:1px solid rgba(56,189,248,0.4);
+        }
+
+        .gaming-header h1{
+            font-size:56px;
+            font-weight:900;
+            color:#38bdf8;
+            letter-spacing:2px;
+            text-shadow:0 0 18px rgba(56,189,248,0.5);
+        }
+
+        .gaming-header p{
+            color:#e5e7eb;
+            font-size:20px;
+            max-width:760px;
+            margin:15px auto 0;
+        }
+
+        .header-actions{
+            margin-top:30px;
+        }
+
+        .header-actions .btn{
+            padding:12px 26px;
+            border-radius:30px;
+            font-weight:bold;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar{
+            box-shadow:0 4px 15px rgba(0,0,0,0.35);
+        }
+
+        .navbar-brand{
+            color:#38bdf8 !important;
+            letter-spacing:1px;
+        }
+
+        .nav-link{
+            font-weight:500;
+        }
+
+        .nav-link:hover{
+            color:#38bdf8 !important;
+        }
+
+        /* =========================
+           SIDEBAR + CATEGORY
+        ========================= */
+
+        .sidebar{
+            background:#1e293b;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 0 18px rgba(0,0,0,0.25);
+        }
+
+        .category-header{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            cursor:pointer;
+            margin-bottom:20px;
+            user-select:none;
+        }
+
+        .category-header h3{
+            margin:0;
+            font-weight:bold;
+        }
+
+        .category-header i{
+            font-size:22px;
+            transition:0.3s;
+        }
+
+        .category-menu{
+            max-height:600px;
+            overflow:hidden;
+            opacity:1;
+            transition:max-height 0.4s ease, opacity 0.3s ease;
+        }
+
+        .category-menu.hide{
+            max-height:0;
+            opacity:0;
+        }
+
+        .rotate-icon{
+            transform:rotate(180deg);
+        }
+
+        .category-btn{
+            width:100%;
+            border:none;
+            margin-bottom:12px;
+            padding:14px;
+            border-radius:10px;
+            background:#334155;
+            color:white;
+            font-weight:bold;
+            transition:0.3s;
+            text-align:left;
+        }
+
+        .category-btn:hover{
+            background:#0ea5e9;
+            transform:translateX(5px);
+        }
+
+        .category-btn.active{
+            background:#ef4444;
+            color:white;
+            transform:scale(1.03);
+            box-shadow:0 0 15px rgba(239,68,68,0.8);
+        }
+
+        /* =========================
+           SEARCH BOX
+        ========================= */
+
+        .search-box{
+            background:#1e293b;
+            padding:20px;
+            border-radius:15px;
+            margin-bottom:25px;
+            box-shadow:0 0 15px rgba(0,0,0,0.25);
+        }
+
+        .search-input{
+            background:#334155;
+            border:1px solid #475569;
+            color:white;
+            padding:12px 15px;
+            border-radius:0 10px 10px 0;
+        }
+
+        .search-input:focus{
+            background:#475569;
+            color:white;
+            border-color:#38bdf8;
+            box-shadow:0 0 0 0.15rem rgba(56,189,248,0.25);
+        }
+
+        .search-input::placeholder{
+            color:#cbd5e1;
+        }
+
+        .search-result-text{
+            color:#cbd5e1;
+            margin-top:10px;
+            font-size:15px;
+        }
+
+        /* =========================
+           PRODUCT CARD
+        ========================= */
+
+        .product-card{
+            background:#1e293b;
+            border:none;
+            border-radius:15px;
+            overflow:hidden;
+            transition:0.3s;
+            color:white;
+            box-shadow:0 0 12px rgba(0,0,0,0.25);
+        }
+
+        .product-card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 0 20px rgba(56,189,248,0.25);
+        }
+
+        .product-card img{
+            height:220px;
+            object-fit:cover;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .product-card img:hover{
+            transform:scale(1.03);
+            opacity:0.85;
+        }
+
+        .product-card h5{
+            min-height:48px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+
+        .product-price{
+            color:#38bdf8;
+            font-size:22px;
+            font-weight:bold;
+        }
+
+        .buy-btn{
+            background:#2563eb;
+            border:none;
+            color:white;
+        }
+
+        .buy-btn:hover{
+            background:#1d4ed8;
+            color:white;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer{
+            background:#020617;
+            color:white;
+            border-top:3px solid #38bdf8;
+        }
+
+        .footer-logo{
+            color:#38bdf8;
+            font-weight:900;
+            letter-spacing:1px;
+        }
+
+        .footer-title{
+            color:#38bdf8;
+            font-weight:bold;
+            margin-bottom:15px;
+        }
+
+        .footer-link{
+            display:block;
+            color:#cbd5e1;
+            text-decoration:none;
+            margin-bottom:8px;
+            transition:0.3s;
+        }
+
+        .footer-link:hover{
+            color:#38bdf8;
+            padding-left:5px;
+        }
+
+        .footer-social a{
+            display:inline-flex;
+            width:38px;
+            height:38px;
+            align-items:center;
+            justify-content:center;
+            background:#1e293b;
+            color:white;
+            border-radius:50%;
+            margin-right:8px;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        .footer-social a:hover{
+            background:#38bdf8;
+            color:#0f172a;
+        }
+
+        .footer-bottom{
+            border-top:1px solid #334155;
+            margin-top:25px;
+            padding-top:18px;
+            color:#94a3b8;
+            font-size:14px;
+        }
+
+        @media(max-width:768px){
+
+            .gaming-header{
+                padding:60px 20px;
+            }
+
+            .gaming-header h1{
+                font-size:34px;
+            }
+
+            .gaming-header p{
+                font-size:16px;
+            }
+
+            .header-actions .btn{
+                margin-bottom:10px;
+            }
+
+            .search-input{
+                border-radius:0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="gaming-header">
+
+    <div class="container">
+
+        <span class="header-badge">
+            <i class="bi bi-lightning-charge-fill"></i>
+            Gaming Gear Chính Hãng
+        </span>
+
+        <h1>
+            <i class="bi bi-controller"></i>
+            GAMING GEAR SHOP
+        </h1>
+
+        <p>
+            Nâng cấp góc gaming của bạn với chuột, bàn phím, tai nghe,
+            màn hình và phụ kiện hiệu năng cao dành cho game thủ.
+        </p>
+
+        <div class="header-actions">
+
+            <a href="#products"
+               class="btn btn-primary me-2">
+
+                <i class="bi bi-bag-fill"></i>
+                Xem Sản Phẩm
+
+            </a>
+
+            <a href="contact.html"
+               class="btn btn-outline-light">
+
+                <i class="bi bi-headset"></i>
+                Liên Hệ Tư Vấn
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           href="index.html">
+
+            <i class="bi bi-cpu-fill"></i>
+            GEAR SHOP
+
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="menu">
+
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item">
+
+                    <a class="nav-link active"
+                       href="index.html">
+
+                        Trang Chủ
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="#products">
+
+                        Sản Phẩm
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="contact.html">
+
+                        Liên Hệ
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+            <a href="cart.html"
+               class="btn btn-danger">
+
+                <i class="bi bi-cart-fill"></i>
+                Giỏ Hàng
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- Main -->
+<div class="container mt-5">
+
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-lg-3 mb-4">
+
+            <div class="sidebar">
+
+                <div class="category-header"
+                     onclick="toggleCategoryMenu()">
+
+                    <h3>
+                        <i class="bi bi-list"></i>
+                        Danh Mục
+                    </h3>
+
+                    <i id="category-icon"
+                       class="bi bi-chevron-up"></i>
+
+                </div>
+
+                <div id="category-menu"
+                     class="category-menu">
+
+                    <button class="category-btn active"
+                            onclick="filterProducts('all', this)">
+
+                        <i class="bi bi-grid-fill me-2"></i>
+                        Tất Cả
+
+                    </button>
+
+                    <button class="category-btn"
+                            onclick="filterProducts('mouse', this)">
+
+                        <i class="bi bi-mouse-fill me-2"></i>
+                        Chuột Gaming
+
+                    </button>
+
+                    <button class="category-btn"
+                            onclick="filterProducts('keyboard', this)">
+
+                        <i class="bi bi-keyboard-fill me-2"></i>
+                        Bàn Phím Cơ
+
+                    </button>
+
+                    <button class="category-btn"
+                            onclick="filterProducts('headphone', this)">
+
+                        <i class="bi bi-headphones me-2"></i>
+                        Tai Nghe Gaming
+
+                    </button>
+
+                    <button class="category-btn"
+                            onclick="filterProducts('chair', this)">
+
+                        <i class="bi bi-person-workspace me-2"></i>
+                        Ghế Gaming
+
+                    </button>
+
+                    <button class="category-btn"
+                            onclick="filterProducts('monitor', this)">
+
+                        <i class="bi bi-display-fill me-2"></i>
+                        Màn Hình Gaming
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Products -->
+        <div class="col-lg-9">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h2 class="fw-bold text-info">
+                    Sản Phẩm Gaming
+                </h2>
+
+                <span class="badge bg-info text-dark fs-6"
+                      id="product-count">
+
+                    20 sản phẩm
+
+                </span>
+
+            </div>
+
+            <!-- Search Box -->
+            <div class="search-box">
+
+                <div class="input-group">
+
+                    <span class="input-group-text bg-info text-dark border-0">
+
+                        <i class="bi bi-search"></i>
+
+                    </span>
+
+                    <input type="text"
+                           id="search-input"
+                           class="form-control search-input"
+                           placeholder="Tìm kiếm sản phẩm: Razer, Logitech, keyboard..."
+                           onkeyup="searchProducts()">
+
+                    <button class="btn btn-danger"
+                            onclick="clearSearch()">
+
+                        <i class="bi bi-x-circle"></i>
+                        Xóa
+
+                    </button>
+
+                </div>
+
+                <p id="search-result-text"
+                   class="search-result-text mb-0">
+
+                    Nhập tên sản phẩm để tìm kiếm nhanh.
+
+                </p>
+
+            </div>
+
+            <div class="row g-4"
+                 id="products">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="mt-5 pt-5 pb-3">
+
+    <div class="container">
+
+        <div class="row gy-4">
+
+            <div class="col-lg-4 col-md-6">
+
+                <h3 class="footer-logo">
+                    <i class="bi bi-cpu-fill"></i>
+                    GEAR SHOP
+                </h3>
+
+                <p class="mt-3 text-secondary">
+                    Cửa hàng thiết bị gaming dành cho game thủ:
+                    chuột gaming, bàn phím cơ, tai nghe, ghế và màn hình gaming.
+                </p>
+
+                <div class="footer-social mt-3">
+
+                    <a href="#">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="bi bi-tiktok"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+
+                <h5 class="footer-title">
+                    Danh Mục
+                </h5>
+
+                <a href="#products" class="footer-link">Sản Phẩm</a>
+                <a href="cart.html" class="footer-link">Giỏ Hàng</a>
+                <a href="contact.html" class="footer-link">Liên Hệ</a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <h5 class="footer-title">
+                    Hỗ Trợ
+                </h5>
+
+                <a href="#" class="footer-link">Chính sách bảo hành</a>
+                <a href="#" class="footer-link">Chính sách đổi trả</a>
+                <a href="#" class="footer-link">Hướng dẫn mua hàng</a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <h5 class="footer-title">
+                    Liên Hệ
+                </h5>
+
+                <p class="mb-2">
+                    <i class="bi bi-envelope-fill text-info"></i>
+                    gearshop@gmail.com
+                </p>
+
+                <p class="mb-2">
+                    <i class="bi bi-telephone-fill text-info"></i>
+                    0123 456 789
+                </p>
+
+                <p class="mb-2">
+                    <i class="bi bi-geo-alt-fill text-info"></i>
+                    TP.HCM, Việt Nam
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom text-center">
+
+            © 2026 Gaming Gear Shop. All rights reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+const products = [
+
+{
+    id:1,
+    name:"Logitech G Pro X",
+    category:"mouse",
+    price:120,
+    image:"https://images.unsplash.com/photo-1527814050087-3793815479db?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:2,
+    name:"Razer DeathAdder",
+    category:"mouse",
+    price:90,
+    image:"https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:3,
+    name:"AKKO Gaming Keyboard",
+    category:"keyboard",
+    price:150,
+    image:"https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:4,
+    name:"SteelSeries Apex Pro",
+    category:"keyboard",
+    price:220,
+    image:"https://images.unsplash.com/photo-1541140532154-b024d705b90a?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:5,
+    name:"HyperX Cloud II",
+    category:"headphone",
+    price:180,
+    image:"https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:6,
+    name:"Razer Kraken",
+    category:"headphone",
+    price:170,
+    image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:7,
+    name:"DXRacer Chair",
+    category:"chair",
+    price:350,
+    image:"https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:8,
+    name:"MSI Gaming Monitor",
+    category:"monitor",
+    price:500,
+    image:"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:9,
+    name:"Asus ROG Mouse",
+    category:"mouse",
+    price:140,
+    image:"https://images.unsplash.com/photo-1563297007-0686b7003af7?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:10,
+    name:"Corsair K70 RGB",
+    category:"keyboard",
+    price:210,
+    image:"https://images.unsplash.com/photo-1587202372775-e229f172b9d7?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:11,
+    name:"Razer BlackWidow V4",
+    category:"keyboard",
+    price:260,
+    image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:12,
+    name:"Logitech G502 Hero",
+    category:"mouse",
+    price:110,
+    image:"https://images.unsplash.com/photo-1587202372616-b43abea06c2a?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:13,
+    name:"Asus ROG Headset",
+    category:"headphone",
+    price:210,
+    image:"data:image/jpeg;base64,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"
+},
+
+{
+    id:14,
+    name:"Corsair Gaming Chair",
+    category:"chair",
+    price:420,
+    image:"https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTJNpEVcNKgvWzPKNOfIgav6udcymlpvJ4066nXQfkYzvuHYKw3hN1ep4VY5r-RtEXnWrYCF2RZHtIgMjvo5Pws6wBYUD6O2iz9EQLN9urTTz1mqLF1mYu_c_JWo2hTSyTyZejMVuk&usqp=CAc"
+},
+
+{
+    id:15,
+    name:"Samsung Odyssey G5",
+    category:"monitor",
+    price:620,
+    image:"https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:16,
+    name:"HyperX Alloy Origins",
+    category:"keyboard",
+    price:190,
+    image:"https://images.unsplash.com/photo-1595225476474-87563907a212?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:17,
+    name:"SteelSeries Rival 3",
+    category:"mouse",
+    price:95,
+    image:"https://images.unsplash.com/photo-1613141412501-9012977f1969?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:18,
+    name:"Alienware Gaming Monitor",
+    category:"monitor",
+    price:750,
+    image:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:19,
+    name:"Sony INZONE H9",
+    category:"headphone",
+    price:280,
+    image:"https://images.unsplash.com/photo-1518444065439-e933c06ce9cd?q=80&w=1200&auto=format&fit=crop"
+},
+
+{
+    id:20,
+    name:"Secretlab Titan Evo",
+    category:"chair",
+    price:550,
+    image:"https://images.unsplash.com/photo-1587614382346-4ec70e388b28?q=80&w=1200&auto=format&fit=crop"
+}
+
+];
+
+let currentCategory = "all";
+
+const productList =
+    document.getElementById("products");
+
+function displayProducts(items){
+
+    productList.innerHTML = "";
+
+    document.getElementById("product-count").innerText =
+        items.length + " sản phẩm";
+
+    if(items.length === 0){
+
+        productList.innerHTML = `
+
+            <div class="col-12">
+
+                <div class="alert alert-warning text-center">
+
+                    Không tìm thấy sản phẩm phù hợp.
+
+                </div>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+    items.forEach(product=>{
+
+        productList.innerHTML += `
+
+        <div class="col-md-6 col-xl-4">
+
+            <div class="card product-card h-100">
+
+                <img src="${product.image}"
+                     class="card-img-top"
+                     onclick="showDetail(${product.id})"
+                     alt="${product.name}">
+
+                <div class="card-body text-center">
+
+                    <h5>${product.name}</h5>
+
+                    <p class="product-price">
+
+                        $${product.price}
+
+                    </p>
+
+                    <div class="d-flex justify-content-center gap-2">
+
+                        <button class="btn buy-btn"
+                                onclick="buyNow(${product.id})">
+
+                            Mua Ngay
+
+                        </button>
+
+                        <button class="btn btn-success"
+                                onclick="addToCart(${product.id})">
+
+                            Thêm Giỏ
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+displayProducts(products);
+
+function filterProducts(category, element){
+
+    currentCategory = category;
+
+    const buttons =
+        document.querySelectorAll(".category-btn");
+
+    buttons.forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    element.classList.add("active");
+
+    document.getElementById("search-input").value = "";
+
+    document.getElementById("search-result-text").innerText =
+        "Nhập tên sản phẩm để tìm kiếm nhanh.";
+
+    if(category === "all"){
+
+        displayProducts(products);
+
+    }
+
+    else{
+
+        const filtered =
+            products.filter(
+                p => p.category === category
+            );
+
+        displayProducts(filtered);
+
+    }
+
+}
+
+function searchProducts(){
+
+    const keyword =
+        document.getElementById("search-input").value.toLowerCase().trim();
+
+    const resultText =
+        document.getElementById("search-result-text");
+
+    let productSource = products;
+
+    if(currentCategory !== "all"){
+
+        productSource =
+            products.filter(
+                p => p.category === currentCategory
+            );
+
+    }
+
+    if(keyword === ""){
+
+        displayProducts(productSource);
+
+        resultText.innerText =
+            "Nhập tên sản phẩm để tìm kiếm nhanh.";
+
+        return;
+
+    }
+
+    const filtered =
+        productSource.filter(product =>
+            product.name.toLowerCase().includes(keyword) ||
+            product.category.toLowerCase().includes(keyword)
+        );
+
+    displayProducts(filtered);
+
+    resultText.innerText =
+        "Tìm thấy " + filtered.length + " sản phẩm với từ khóa: " + keyword;
+
+}
+
+function clearSearch(){
+
+    document.getElementById("search-input").value = "";
+
+    document.getElementById("search-result-text").innerText =
+        "Nhập tên sản phẩm để tìm kiếm nhanh.";
+
+    if(currentCategory === "all"){
+
+        displayProducts(products);
+
+    }
+
+    else{
+
+        const filtered =
+            products.filter(
+                p => p.category === currentCategory
+            );
+
+        displayProducts(filtered);
+
+    }
+
+}
+
+function addToCart(id){
+
+    const product =
+        products.find(p=>p.id===id);
+
+    let cart =
+        JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push(product);
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Đã thêm vào giỏ hàng!");
+
+}
+
+function buyNow(id){
+
+    const product =
+        products.find(p => p.id === id);
+
+    localStorage.setItem(
+        "buyNow",
+        JSON.stringify(product)
+    );
+
+    window.location.href = "checkout.html";
+
+}
+
+function showDetail(id){
+
+    const product =
+        products.find(p => p.id === id);
+
+    localStorage.setItem(
+        "productDetail",
+        JSON.stringify(product)
+    );
+
+    window.location.href = "details.html";
+
+}
+
+function toggleCategoryMenu(){
+
+    const menu =
+        document.getElementById("category-menu");
+
+    const icon =
+        document.getElementById("category-icon");
+
+    menu.classList.toggle("hide");
+
+    icon.classList.toggle("rotate-icon");
+
+}
+
+</script>
+
+</body>
+</html>

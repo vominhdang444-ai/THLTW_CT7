@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Chi Tiết Sản Phẩm</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        body{
+            background:#0f172a;
+            color:white;
+            font-family:Arial, sans-serif;
+        }
+
+        /* Navbar */
+        .navbar{
+            box-shadow:0 4px 15px rgba(0,0,0,0.35);
+        }
+
+        .navbar-brand{
+            color:#38bdf8 !important;
+            font-weight:bold;
+        }
+
+        .nav-link:hover{
+            color:#38bdf8 !important;
+        }
+
+        /* Detail Section */
+        .detail-section{
+            padding:40px 0;
+        }
+
+        .detail-card{
+            max-width:1050px;
+            margin:0 auto;
+            background:#1e293b;
+            border-radius:22px;
+            overflow:hidden;
+            box-shadow:0 0 25px rgba(0,0,0,0.4);
+            border:1px solid rgba(56,189,248,0.12);
+        }
+
+        .detail-image-box{
+            background:#020617;
+            height:100%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:22px;
+        }
+
+        .detail-image{
+            width:100%;
+            height:360px;
+            object-fit:cover;
+            border-radius:16px;
+            box-shadow:0 0 20px rgba(0,0,0,0.45);
+        }
+
+        .detail-content{
+            padding:35px;
+        }
+
+        .product-category{
+            display:inline-block;
+            background:rgba(56,189,248,0.15);
+            color:#38bdf8;
+            border:1px solid rgba(56,189,248,0.4);
+            padding:6px 14px;
+            border-radius:30px;
+            font-weight:bold;
+            margin-bottom:16px;
+            font-size:14px;
+        }
+
+        .product-name{
+            color:#38bdf8;
+            font-size:32px;
+            font-weight:900;
+            margin-bottom:10px;
+        }
+
+        .product-price{
+            color:#22c55e;
+            font-size:28px;
+            font-weight:bold;
+            margin-bottom:18px;
+        }
+
+        .product-description{
+            color:#cbd5e1;
+            line-height:1.7;
+            font-size:16px;
+        }
+
+        .info-list{
+            margin-top:20px;
+            padding:0;
+            list-style:none;
+        }
+
+        .info-list li{
+            background:#0f172a;
+            padding:10px 14px;
+            border-radius:10px;
+            margin-bottom:10px;
+            color:#e5e7eb;
+            border:1px solid #334155;
+            font-size:15px;
+        }
+
+        .info-list i{
+            color:#38bdf8;
+            margin-right:8px;
+        }
+
+        .buy-btn{
+            background:#2563eb;
+            border:none;
+            color:white;
+            padding:11px 22px;
+            border-radius:10px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .buy-btn:hover{
+            background:#1d4ed8;
+            color:white;
+            box-shadow:0 0 18px rgba(37,99,235,0.5);
+        }
+
+        .cart-btn{
+            background:#16a34a;
+            border:none;
+            color:white;
+            padding:11px 22px;
+            border-radius:10px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .cart-btn:hover{
+            background:#15803d;
+            color:white;
+            box-shadow:0 0 18px rgba(34,197,94,0.45);
+        }
+
+        .back-btn{
+            background:#475569;
+            border:none;
+            color:white;
+            padding:11px 22px;
+            border-radius:10px;
+            font-weight:bold;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        .back-btn:hover{
+            background:#64748b;
+            color:white;
+        }
+
+        /* Service Box */
+        .service-box{
+            background:#1e293b;
+            border-radius:18px;
+            padding:20px;
+            text-align:center;
+            height:100%;
+            border:1px solid rgba(56,189,248,0.12);
+            box-shadow:0 0 15px rgba(0,0,0,0.22);
+        }
+
+        .service-box i{
+            color:#38bdf8;
+            font-size:30px;
+            margin-bottom:10px;
+        }
+
+        .service-box h5{
+            font-weight:bold;
+            margin-bottom:6px;
+            font-size:18px;
+        }
+
+        .service-box p{
+            color:#cbd5e1;
+            margin:0;
+            font-size:15px;
+        }
+
+        /* Footer */
+        footer{
+            background:#020617;
+            color:white;
+            border-top:3px solid #38bdf8;
+        }
+
+        .footer-logo{
+            color:#38bdf8;
+            font-weight:900;
+        }
+
+        .footer-title{
+            color:#38bdf8;
+            font-weight:bold;
+            margin-bottom:15px;
+        }
+
+        .footer-link{
+            display:block;
+            color:#cbd5e1;
+            text-decoration:none;
+            margin-bottom:8px;
+            transition:0.3s;
+        }
+
+        .footer-link:hover{
+            color:#38bdf8;
+            padding-left:5px;
+        }
+
+        .footer-bottom{
+            border-top:1px solid #334155;
+            margin-top:25px;
+            padding-top:18px;
+            color:#94a3b8;
+            font-size:14px;
+        }
+
+        @media(max-width:768px){
+
+            .detail-section{
+                padding:25px 0;
+            }
+
+            .detail-content{
+                padding:25px;
+            }
+
+            .product-name{
+                font-size:26px;
+            }
+
+            .product-price{
+                font-size:24px;
+            }
+
+            .detail-image{
+                height:280px;
+            }
+
+            .detail-buttons{
+                flex-direction:column;
+            }
+
+            .detail-buttons .btn,
+            .detail-buttons a{
+                width:100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand"
+           href="index.html">
+
+            <i class="bi bi-cpu-fill"></i>
+            GEAR SHOP
+
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="menu">
+
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="index.html">
+
+                        Trang Chủ
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="index.html#products">
+
+                        Sản Phẩm
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="contact.html">
+
+                        Liên Hệ
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+            <a href="cart.html"
+               class="btn btn-danger">
+
+                <i class="bi bi-cart-fill"></i>
+                Giỏ Hàng
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- Main -->
+<section class="detail-section">
+
+    <div class="container">
+
+        <div id="detail-area">
+
+        </div>
+
+        <!-- Service -->
+        <div class="row g-4 mt-4 mx-auto"
+             style="max-width:1050px;">
+
+            <div class="col-md-4">
+
+                <div class="service-box">
+
+                    <i class="bi bi-truck"></i>
+
+                    <h5>Giao Hàng Nhanh</h5>
+
+                    <p>Hỗ trợ giao hàng toàn quốc, đóng gói an toàn.</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="service-box">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    <h5>Bảo Hành Uy Tín</h5>
+
+                    <p>Sản phẩm được kiểm tra kỹ trước khi giao.</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="service-box">
+
+                    <i class="bi bi-headset"></i>
+
+                    <h5>Hỗ Trợ Tư Vấn</h5>
+
+                    <p>Tư vấn chọn sản phẩm phù hợp với nhu cầu gaming.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="pt-5 pb-3">
+
+    <div class="container">
+
+        <div class="row gy-4">
+
+            <div class="col-lg-4 col-md-6">
+
+                <h3 class="footer-logo">
+                    <i class="bi bi-cpu-fill"></i>
+                    GEAR SHOP
+                </h3>
+
+                <p class="mt-3 text-secondary">
+                    Cửa hàng thiết bị gaming dành cho game thủ:
+                    chuột gaming, bàn phím cơ, tai nghe, ghế và màn hình gaming.
+                </p>
+
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+
+                <h5 class="footer-title">
+                    Danh Mục
+                </h5>
+
+                <a href="index.html#products" class="footer-link">Sản Phẩm</a>
+                <a href="cart.html" class="footer-link">Giỏ Hàng</a>
+                <a href="contact.html" class="footer-link">Liên Hệ</a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <h5 class="footer-title">
+                    Hỗ Trợ
+                </h5>
+
+                <a href="#" class="footer-link">Chính sách bảo hành</a>
+                <a href="#" class="footer-link">Chính sách đổi trả</a>
+                <a href="#" class="footer-link">Hướng dẫn mua hàng</a>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <h5 class="footer-title">
+                    Liên Hệ
+                </h5>
+
+                <p class="mb-2">
+                    <i class="bi bi-envelope-fill text-info"></i>
+                    gearshop@gmail.com
+                </p>
+
+                <p class="mb-2">
+                    <i class="bi bi-telephone-fill text-info"></i>
+                    0123 456 789
+                </p>
+
+                <p class="mb-2">
+                    <i class="bi bi-geo-alt-fill text-info"></i>
+                    TP.HCM, Việt Nam
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom text-center">
+
+            © 2026 Gaming Gear Shop. All rights reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    const product =
+        JSON.parse(localStorage.getItem("productDetail"));
+
+    const detailArea =
+        document.getElementById("detail-area");
+
+    function getCategoryName(category){
+
+        if(category === "mouse"){
+            return "Chuột Gaming";
+        }
+
+        if(category === "keyboard"){
+            return "Bàn Phím Cơ";
+        }
+
+        if(category === "headphone"){
+            return "Tai Nghe Gaming";
+        }
+
+        if(category === "chair"){
+            return "Ghế Gaming";
+        }
+
+        if(category === "monitor"){
+            return "Màn Hình Gaming";
+        }
+
+        return "Gaming Gear";
+
+    }
+
+    if(product){
+
+        detailArea.innerHTML = `
+
+            <div class="detail-card">
+
+                <div class="row g-0 align-items-stretch">
+
+                    <div class="col-lg-6">
+
+                        <div class="detail-image-box">
+
+                            <img src="${product.image}"
+                                 class="detail-image"
+                                 alt="${product.name}">
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-6">
+
+                        <div class="detail-content">
+
+                            <span class="product-category">
+
+                                <i class="bi bi-tag-fill"></i>
+                                ${getCategoryName(product.category)}
+
+                            </span>
+
+                            <h2 class="product-name">
+                                ${product.name}
+                            </h2>
+
+                            <p class="product-price">
+                                Giá: $${product.price}
+                            </p>
+
+                            <hr class="text-secondary">
+
+                            <h5 class="fw-bold mb-3">
+                                Mô tả sản phẩm
+                            </h5>
+
+                            <p class="product-description">
+
+                                Đây là sản phẩm gaming cao cấp dành cho game thủ.
+                                Sản phẩm có thiết kế hiện đại, độ bền cao,
+                                hiệu năng ổn định và phù hợp cho học tập,
+                                làm việc cũng như chơi game chuyên nghiệp.
+
+                            </p>
+
+                            <ul class="info-list">
+
+                                <li>
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    Thiết kế hiện đại, phù hợp setup gaming.
+                                </li>
+
+                                <li>
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    Hiệu năng ổn định, trải nghiệm mượt mà.
+                                </li>
+
+                                <li>
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    Hỗ trợ đổi trả nếu có lỗi từ nhà sản xuất.
+                                </li>
+
+                            </ul>
+
+                            <div class="mt-4 d-flex gap-3 flex-wrap detail-buttons">
+
+                                <button class="btn buy-btn"
+                                        onclick="buyNow()">
+
+                                    <i class="bi bi-bag-check-fill"></i>
+                                    Mua Ngay
+
+                                </button>
+
+                                <button class="btn cart-btn"
+                                        onclick="addToCart()">
+
+                                    <i class="bi bi-cart-plus-fill"></i>
+                                    Thêm Giỏ
+
+                                </button>
+
+                                <a href="index.html"
+                                   class="btn back-btn">
+
+                                    <i class="bi bi-arrow-left-circle"></i>
+                                    Quay Lại
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }
+
+    else{
+
+        detailArea.innerHTML = `
+
+            <div class="alert alert-warning text-center p-5">
+
+                <h3>Không tìm thấy sản phẩm</h3>
+
+                <p>
+                    Vui lòng quay lại trang chủ và chọn lại sản phẩm.
+                </p>
+
+                <a href="index.html"
+                   class="btn btn-primary">
+
+                    Quay lại trang chủ
+
+                </a>
+
+            </div>
+
+        `;
+
+    }
+
+    function addToCart(){
+
+        let cart =
+            JSON.parse(localStorage.getItem("cart")) || [];
+
+        cart.push(product);
+
+        localStorage.setItem(
+            "cart",
+            JSON.stringify(cart)
+        );
+
+        alert("Đã thêm vào giỏ hàng!");
+
+    }
+
+    function buyNow(){
+
+        localStorage.setItem(
+            "buyNow",
+            JSON.stringify(product)
+        );
+
+        window.location.href = "checkout.html";
+
+    }
+
+</script>
+
+</body>
+
+</html>
