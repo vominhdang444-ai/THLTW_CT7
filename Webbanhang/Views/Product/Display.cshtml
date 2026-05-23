@@ -1,0 +1,222 @@
+﻿@model Webbanhang.Models.Product
+
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+    var categoryName = ViewBag.CategoryName as string ?? "Không có danh mục";
+
+    var allImages = new List<string>();
+
+    if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        allImages.Add(Model.ImageUrl);
+    }
+
+    if (Model.ImageUrls != null && Model.ImageUrls.Count > 0)
+    {
+        allImages.AddRange(Model.ImageUrls);
+    }
+
+    var mainImage = allImages.FirstOrDefault();
+}
+
+<section class="product-detail-hero">
+    <div class="container">
+        <span class="product-detail-badge">Chi tiết sản phẩm</span>
+        <h1>@Model.Name</h1>
+        <p>Thông tin chi tiết, giá bán và hình ảnh sản phẩm công nghệ tại TechStore.</p>
+    </div>
+</section>
+
+<section class="container product-detail-section">
+    <div class="product-detail-card">
+        <div class="row g-0">
+            <div class="col-lg-5">
+                <div class="pd-gallery-box">
+                    <div class="pd-main-image-box">
+                        @if (!string.IsNullOrEmpty(mainImage))
+                        {
+                            <img id="mainProductImage"
+                                 src="@mainImage"
+                                 alt="@Model.Name"
+                                 class="pd-main-image"
+                                 onerror="showMainImageFallback()" />
+
+                            <div id="mainImageFallback" class="pd-no-image">
+                                No Image
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="pd-no-image">
+                                No Image
+                            </div>
+                        }
+                    </div>
+
+                    @if (allImages.Count > 0)
+                    {
+                        <div class="pd-thumbnail-list">
+                            @foreach (var image in allImages)
+                            {
+                                <button type="button"
+                                        class="pd-thumbnail-item"
+                                        onclick="changeMainImage('@image', this)">
+                                    <img src="@image"
+                                         alt="@Model.Name"
+                                         onerror="this.style.display='none'; this.parentElement.classList.add('thumb-error');" />
+                                </button>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="product-detail-content">
+                    <span class="detail-category-badge">@categoryName</span>
+
+                    <h2>@Model.Name</h2>
+
+                    <div class="detail-price">
+                        @Model.Price.ToString("N0") VNĐ
+                    </div>
+
+                    <p class="detail-description">
+                        @Model.Description
+                    </p>
+
+                    <div class="detail-info-list">
+                        <div class="detail-info-item">
+                            <span>Mã sản phẩm</span>
+                            <strong>#@Model.Id</strong>
+                        </div>
+
+                        <div class="detail-info-item">
+                            <span>Danh mục</span>
+                            <strong>@categoryName</strong>
+                        </div>
+
+                        <div class="detail-info-item">
+                            <span>Tình trạng</span>
+                            <strong>Còn hàng</strong>
+                        </div>
+
+                        <div class="detail-info-item">
+                            <span>Bảo hành</span>
+                            <strong>12 tháng</strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-actions">
+                        <a asp-controller="Cart"
+                           asp-action="AddToCart"
+                           asp-route-id="@Model.Id"
+                           class="btn btn-success detail-main-btn">
+                            🛒 Thêm vào giỏ hàng
+                        </a>
+
+                        <a asp-controller="Cart"
+                           asp-action="BuyNow"
+                           asp-route-id="@Model.Id"
+                           class="btn btn-danger detail-main-btn">
+                            Mua ngay
+                        </a>
+                    </div>
+
+                    <div class="detail-admin-actions">
+                        <a asp-action="Update"
+                           asp-route-id="@Model.Id"
+                           class="btn btn-warning">
+                            Sửa sản phẩm
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@Model.Id"
+                           class="btn btn-outline-danger">
+                            Xóa sản phẩm
+                        </a>
+
+                        <a asp-action="Index"
+                           class="btn btn-secondary">
+                            Quay lại
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-detail-benefits">
+        <div class="row text-center">
+            <div class="col-md-4 mb-3">
+                <div class="detail-benefit-card">
+                    <div class="benefit-icon">🚚</div>
+                    <h5>Giao hàng nhanh</h5>
+                    <p>Nhận hàng nhanh chóng và an toàn.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="detail-benefit-card">
+                    <div class="benefit-icon">🛡️</div>
+                    <h5>Bảo hành uy tín</h5>
+                    <p>Hỗ trợ bảo hành sản phẩm rõ ràng.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="detail-benefit-card">
+                    <div class="benefit-icon">💬</div>
+                    <h5>Tư vấn tận tình</h5>
+                    <p>Hỗ trợ chọn sản phẩm phù hợp nhu cầu.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        function changeMainImage(imageUrl, button) {
+            const mainImage = document.getElementById("mainProductImage");
+            const fallback = document.getElementById("mainImageFallback");
+
+            if (mainImage) {
+                mainImage.style.display = "block";
+                mainImage.src = imageUrl;
+            }
+
+            if (fallback) {
+                fallback.style.display = "none";
+            }
+
+            document.querySelectorAll(".pd-thumbnail-item").forEach(item => {
+                item.classList.remove("active");
+            });
+
+            if (button) {
+                button.classList.add("active");
+            }
+        }
+
+        function showMainImageFallback() {
+            const mainImage = document.getElementById("mainProductImage");
+            const fallback = document.getElementById("mainImageFallback");
+
+            if (mainImage) {
+                mainImage.style.display = "none";
+            }
+
+            if (fallback) {
+                fallback.style.display = "flex";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const firstThumb = document.querySelector(".pd-thumbnail-item");
+            if (firstThumb) {
+                firstThumb.classList.add("active");
+            }
+        });
+    </script>
+}

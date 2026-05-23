@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Thanh toán thành công";
+}
+
+<section class="checkout-success-hero">
+    <div class="container">
+        <div class="checkout-success-card">
+            <div class="success-icon-wrap">
+                <div class="success-icon">✓</div>
+            </div>
+
+            <h1>Đặt hàng thành công!</h1>
+
+            <p class="success-message">
+                Cảm ơn bạn đã mua hàng tại <strong>TechStore</strong>.
+                Đơn hàng của bạn đã được ghi nhận và sẽ được xử lý trong thời gian sớm nhất.
+            </p>
+
+            <div class="success-info-box">
+                <div class="success-info-item">
+                    <span class="info-icon">📦</span>
+                    <div>
+                        <h5>Đơn hàng đã được tiếp nhận</h5>
+                        <p>TechStore sẽ kiểm tra và chuẩn bị sản phẩm cho bạn.</p>
+                    </div>
+                </div>
+
+                <div class="success-info-item">
+                    <span class="info-icon">🚚</span>
+                    <div>
+                        <h5>Giao hàng nhanh chóng</h5>
+                        <p>Sản phẩm sẽ được giao đến địa chỉ của bạn trong thời gian sớm nhất.</p>
+                    </div>
+                </div>
+
+                <div class="success-info-item">
+                    <span class="info-icon">💬</span>
+                    <div>
+                        <h5>Hỗ trợ tư vấn</h5>
+                        <p>Nếu cần hỗ trợ, vui lòng liên hệ với TechStore.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-actions">
+                <a asp-controller="Product" asp-action="Index" class="btn btn-primary btn-lg">
+                    Tiếp tục mua hàng
+                </a>
+
+                <a asp-controller="Home" asp-action="Contact" class="btn btn-outline-secondary btn-lg">
+                    Liên hệ hỗ trợ
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

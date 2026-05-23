@@ -1,0 +1,77 @@
+﻿@model IEnumerable<Webbanhang.Models.Category>
+
+@{
+    ViewData["Title"] = "Danh mục sản phẩm";
+
+    var productCounts = ViewBag.ProductCounts as Dictionary<int, int>;
+
+    string GetCategoryIcon(string name)
+    {
+        name = name.ToLower();
+
+        if (name.Contains("laptop")) return "💻";
+        if (name.Contains("pc") || name.Contains("máy tính")) return "🖥️";
+        if (name.Contains("điện thoại")) return "📱";
+        if (name.Contains("màn hình")) return "🖥️";
+        if (name.Contains("phụ kiện")) return "⌨️";
+        if (name.Contains("linh kiện")) return "🔧";
+        if (name.Contains("âm thanh")) return "🎧";
+        if (name.Contains("mạng")) return "📡";
+
+        return "📦";
+    }
+}
+
+<section class="category-hero">
+    <div class="container">
+        <span class="category-hero-badge">TechStore Categories</span>
+        <h1>Danh mục sản phẩm</h1>
+        <p>
+            Khám phá các nhóm sản phẩm công nghệ tại TechStore như laptop, PC, điện thoại,
+            linh kiện, phụ kiện và thiết bị mạng.
+        </p>
+    </div>
+</section>
+
+<section class="container category-page-section">
+    <div class="category-page-title">
+        <div>
+            <h2>Chọn danh mục bạn quan tâm</h2>
+            <p>Bấm vào từng danh mục để xem các sản phẩm tương ứng.</p>
+        </div>
+
+        <a asp-controller="Product" asp-action="Index" class="btn btn-primary">
+            Xem tất cả sản phẩm
+        </a>
+    </div>
+
+    <div class="row">
+        @foreach (var category in Model)
+        {
+            var count = productCounts != null && productCounts.ContainsKey(category.Id)
+            ? productCounts[category.Id]
+            : 0;
+
+            <div class="col-md-6 col-lg-3 mb-4">
+                <a asp-controller="Product"
+                   asp-action="Index"
+                   asp-route-categoryId="@category.Id"
+                   class="category-card">
+                    <div class="category-card-icon">
+                        @GetCategoryIcon(category.Name)
+                    </div>
+
+                    <h4>@category.Name</h4>
+
+                    <p>
+                        Có @count sản phẩm trong danh mục này.
+                    </p>
+
+                    <span class="category-card-button">
+                        Xem sản phẩm
+                    </span>
+                </a>
+            </div>
+        }
+    </div>
+</section>

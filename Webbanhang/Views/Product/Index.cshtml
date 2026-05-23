@@ -1,0 +1,165 @@
+﻿@model IEnumerable<Webbanhang.Models.Product>
+
+@{
+    ViewData["Title"] = "Sản phẩm công nghệ";
+
+    var categoryNames = ViewBag.CategoryNames as Dictionary<int, string>;
+    var totalProducts = Model.Count();
+}
+
+<section class="product-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="product-hero-badge">TechStore Products</span>
+                <h1>Danh sách sản phẩm công nghệ</h1>
+                <p>
+                    Laptop, PC, điện thoại, linh kiện và phụ kiện công nghệ chất lượng với giá tốt.
+                </p>
+            </div>
+
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <a asp-action="Add" class="btn btn-primary btn-lg add-product-btn">
+                    + Thêm sản phẩm
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <div class="product-toolbar shadow-sm">
+        <form asp-controller="Product" asp-action="Index" method="get">
+            <div class="row g-3 align-items-end">
+                <div class="col-lg-6 col-md-6">
+                    <label class="form-label fw-bold">Tìm kiếm sản phẩm</label>
+                    <input type="text"
+                           name="searchString"
+                           value="@ViewBag.SearchString"
+                           class="form-control"
+                           placeholder="Nhập tên sản phẩm, mô tả..." />
+                </div>
+
+                <div class="col-lg-4 col-md-4">
+                    <label class="form-label fw-bold">Danh mục sản phẩm</label>
+                    <select name="categoryId" class="form-select" asp-items="ViewBag.Categories">
+                        <option value="">-- Tất cả danh mục --</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-2 col-md-2">
+                    <button type="submit" class="btn btn-primary w-100 search-btn">
+                        Tìm kiếm
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="container product-section">
+    <div class="product-section-title">
+        <div>
+            <h2>Sản phẩm nổi bật</h2>
+            <p>Hiển thị @totalProducts sản phẩm phù hợp</p>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-product-box">
+            <h4>Không tìm thấy sản phẩm phù hợp</h4>
+            <p>Hãy thử tìm kiếm bằng từ khóa khác hoặc chọn danh mục khác.</p>
+
+            <a asp-controller="Product" asp-action="Index" class="btn btn-primary">
+                Xem tất cả sản phẩm
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var product in Model)
+            {
+                var categoryName = categoryNames != null && categoryNames.ContainsKey(product.CategoryId)
+                ? categoryNames[product.CategoryId]
+                : "Không có danh mục";
+
+                <div class="col-sm-6 col-lg-3 mb-4">
+                    <div class="tech-product-card product-clickable"
+                         onclick="window.location.href='@Url.Action("Display", "Product", new { id = product.Id })'">
+
+                        <div class="tech-product-image">
+                            @if (!string.IsNullOrEmpty(product.ImageUrl))
+                            {
+                                <img src="@product.ImageUrl"
+                                     alt="@product.Name"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+
+                                <div class="no-image image-fallback">
+                                    No Image
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="no-image">
+                                    No Image
+                                </div>
+                            }
+                        </div>
+
+                        <div class="tech-product-body">
+                            <span class="category-badge">@categoryName</span>
+
+                            <h5>@product.Name</h5>
+
+                            <p class="tech-product-description">
+                                @product.Description
+                            </p>
+
+                            <div class="tech-product-price">
+                                @product.Price.ToString("N0") VNĐ
+                            </div>
+
+                            <div class="tech-product-actions" onclick="event.stopPropagation();">
+                                <a asp-controller="Cart"
+                                   asp-action="AddToCart"
+                                   asp-route-id="@product.Id"
+                                   class="btn btn-success btn-sm full-action-btn">
+                                    🛒 Thêm vào giỏ hàng
+                                </a>
+
+                                <a asp-controller="Cart"
+                                   asp-action="BuyNow"
+                                   asp-route-id="@product.Id"
+                                   class="btn btn-danger btn-sm full-action-btn">
+                                    Mua ngay
+                                </a>
+
+                                <div class="small-action-group">
+                                    <a asp-action="Display"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-outline-primary btn-sm">
+                                        Xem
+                                    </a>
+
+                                    <a asp-action="Update"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-outline-warning btn-sm">
+                                        Sửa
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-outline-danger btn-sm">
+                                        Xóa
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</section>

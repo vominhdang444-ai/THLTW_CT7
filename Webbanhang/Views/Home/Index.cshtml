@@ -1,0 +1,129 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<section class="home-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <span class="home-badge">TechStore - Công nghệ cho mọi người</span>
+
+                <h1>
+                    Mua sắm thiết bị công nghệ chất lượng, giá tốt
+                </h1>
+
+                <p>
+                    Khám phá laptop, PC, điện thoại, linh kiện và phụ kiện công nghệ mới nhất tại TechStore.
+                </p>
+
+                <div class="home-hero-buttons">
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-primary btn-lg">
+                        Xem sản phẩm
+                    </a>
+
+                    <a asp-controller="Category" asp-action="Index" class="btn btn-outline-light btn-lg">
+                        Xem danh mục
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-5 mt-4 mt-lg-0">
+                <div class="hero-product-card">
+                    <div class="hero-icon">💻</div>
+                    <h3>Ưu đãi công nghệ</h3>
+                    <p>Laptop, PC, điện thoại và phụ kiện với giá tốt.</p>
+
+                    <div class="hero-price">
+                        Giảm giá lên đến <span>30%</span>
+                    </div>
+
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-info mt-3">
+                        Mua ngay
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container home-category-section">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold">Danh mục nổi bật</h2>
+        <p class="text-muted">Lựa chọn sản phẩm theo nhu cầu của bạn</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <a asp-controller="Product" asp-action="Index" asp-route-categoryId="1" class="home-category-card">
+                <div class="category-icon">💻</div>
+                <h5>Laptop</h5>
+                <p>Học tập, làm việc, gaming</p>
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <a asp-controller="Product" asp-action="Index" asp-route-categoryId="2" class="home-category-card">
+                <div class="category-icon">🖥️</div>
+                <h5>PC / Máy tính bàn</h5>
+                <p>Cấu hình mạnh mẽ</p>
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <a asp-controller="Product" asp-action="Index" asp-route-categoryId="3" class="home-category-card">
+                <div class="category-icon">📱</div>
+                <h5>Điện thoại</h5>
+                <p>Thiết kế đẹp, hiệu năng tốt</p>
+            </a>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <a asp-controller="Product" asp-action="Index" asp-route-categoryId="5" class="home-category-card">
+                <div class="category-icon">⌨️</div>
+                <h5>Phụ kiện</h5>
+                <p>Bàn phím, chuột, webcam</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="home-benefit-section">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🚚</div>
+                    <h5>Giao hàng nhanh</h5>
+                    <p>Giao hàng tận nơi, nhanh chóng và an toàn.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛡️</div>
+                    <h5>Bảo hành uy tín</h5>
+                    <p>Sản phẩm được hỗ trợ bảo hành rõ ràng.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="benefit-card">
+                    <div class="benefit-icon">💬</div>
+                    <h5>Tư vấn tận tình</h5>
+                    <p>Hỗ trợ lựa chọn sản phẩm phù hợp nhu cầu.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container home-cta-section">
+    <div class="home-cta-box">
+        <h2>Sẵn sàng mua sắm cùng TechStore?</h2>
+        <p>Khám phá ngay danh sách sản phẩm công nghệ đang có tại cửa hàng.</p>
+
+        <a asp-controller="Product" asp-action="Index" class="btn btn-primary btn-lg">
+            Khám phá sản phẩm
+        </a>
+    </div>
+</section>

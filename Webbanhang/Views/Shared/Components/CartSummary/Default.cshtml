@@ -1,0 +1,11 @@
+﻿@model int
+
+<a class="nav-link cart-link position-relative" asp-controller="Cart" asp-action="Index">
+    <span class="cart-icon">🛒</span>
+    <span>Giỏ hàng</span>
+
+    @if (Model > 0)
+    {
+        <span class="cart-badge">@Model</span>
+    }
+</a>

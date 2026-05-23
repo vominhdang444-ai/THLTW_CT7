@@ -1,0 +1,174 @@
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+    string Active(string controller, string? action = null)
+    {
+        if (currentController == controller && (action == null || currentAction == action))
+        {
+            return "active-link";
+        }
+
+        return "";
+    }
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - TechStore</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark tech-navbar">
+            <div class="container">
+                <a class="navbar-brand site-brand" asp-controller="Home" asp-action="Index">
+                    <span class="brand-icon">⚡</span>
+                    <span>TechStore</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div id="mainNavbar" class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item">
+                            <a class="nav-link @Active("Home", "Index")"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                🏠 Trang chủ
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @Active("Product")"
+                               asp-controller="Product"
+                               asp-action="Index">
+                                💻 Sản phẩm
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @Active("Category")"
+                               asp-controller="Category"
+                               asp-action="Index">
+                                📦 Danh mục
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            @await Component.InvokeAsync("CartSummary")
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @Active("Home", "Contact")"
+                               asp-controller="Home"
+                               asp-action="Contact">
+                                ☎️ Liên hệ
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="footer-tech">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand-box">
+                    <h3>
+                        <span class="footer-logo-icon">⚡</span>
+                        TechStore
+                    </h3>
+
+                    <p>
+                        TechStore chuyên cung cấp laptop, PC, điện thoại, linh kiện và phụ kiện công nghệ
+                        với chất lượng uy tín, giá tốt và dịch vụ hỗ trợ tận tâm.
+                    </p>
+
+                    <div class="footer-socials">
+                        <a href="#">f</a>
+                        <a href="#">z</a>
+                        <a href="#">▶</a>
+                        <a href="#">✉</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h5>Liên hệ</h5>
+
+                    <p>
+                        <span>📧</span>
+                        techstore@gmail.com
+                    </p>
+
+                    <p>
+                        <span>📞</span>
+                        0123 456 789
+                    </p>
+
+                    <p>
+                        <span>📍</span>
+                        TP. Hồ Chí Minh
+                    </p>
+
+                    <p>
+                        <span>⏰</span>
+                        8:00 - 21:00 mỗi ngày
+                    </p>
+                </div>
+
+                <div class="footer-column">
+                    <h5>Điều hướng</h5>
+
+                    <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+                    <a asp-controller="Product" asp-action="Index">Sản phẩm</a>
+                    <a asp-controller="Category" asp-action="Index">Danh mục</a>
+                    <a asp-controller="Cart" asp-action="Index">Giỏ hàng</a>
+                    <a asp-controller="Home" asp-action="Contact">Liên hệ</a>
+                </div>
+
+                <div class="footer-column">
+                    <h5>Hỗ trợ khách hàng</h5>
+
+                    <a href="#">Chính sách bảo hành</a>
+                    <a href="#">Chính sách đổi trả</a>
+                    <a href="#">Hướng dẫn mua hàng</a>
+                    <a href="#">Phương thức thanh toán</a>
+                    <a href="#">Vận chuyển & giao hàng</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2026 - TechStore | Website bán đồ công nghệ
+                </p>
+
+                <p>
+                    Thiết kế bởi TechStore Team
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

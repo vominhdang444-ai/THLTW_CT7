@@ -1,0 +1,109 @@
+﻿@{
+    ViewData["Title"] = "Liên hệ";
+}
+
+<section class="contact-hero">
+    <div class="container">
+        <span class="contact-badge">TechStore Support</span>
+        <h1>Liên hệ với TechStore</h1>
+        <p>
+            Bạn cần tư vấn laptop, PC, điện thoại hoặc phụ kiện công nghệ?
+            Hãy gửi thông tin cho chúng tôi.
+        </p>
+    </div>
+</section>
+
+<section class="container contact-section">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success text-center">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="contact-info-card">
+                <h3>Thông tin liên hệ</h3>
+                <p class="contact-muted">
+                    TechStore luôn sẵn sàng hỗ trợ bạn lựa chọn sản phẩm phù hợp.
+                </p>
+
+                <div class="contact-info-item">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <strong>Email</strong>
+                        <p>techstore@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <strong>Số điện thoại</strong>
+                        <p>0123 456 789</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <strong>Địa chỉ</strong>
+                        <p>TP. Hồ Chí Minh</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="contact-icon">⏰</div>
+                    <div>
+                        <strong>Thời gian làm việc</strong>
+                        <p>Thứ 2 - Chủ nhật: 8:00 - 21:00</p>
+                    </div>
+                </div>
+
+                <a asp-controller="Product" asp-action="Index" class="btn btn-primary mt-3">
+                    Xem sản phẩm
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="contact-form-card">
+                <h3>Gửi thông tin tư vấn</h3>
+                <p class="contact-muted">
+                    Điền thông tin bên dưới, chúng tôi sẽ liên hệ lại với bạn.
+                </p>
+
+                <form asp-controller="Home" asp-action="Contact" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Họ và tên</label>
+                            <input type="text" name="fullName" class="form-control" placeholder="Nhập họ tên của bạn" required />
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" placeholder="Nhập email" required />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Số điện thoại</label>
+                        <input type="text" name="phone" class="form-control" placeholder="Nhập số điện thoại" required />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Nội dung cần tư vấn</label>
+                        <textarea name="message" class="form-control" rows="5" placeholder="Bạn cần tư vấn sản phẩm nào?" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-success contact-submit-btn">
+                        Gửi liên hệ
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
