@@ -1,0 +1,127 @@
+﻿@model List<Tuan3.Models.CartItem>
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+
+    var culture = CultureInfo.GetCultureInfo("vi-VN");
+    decimal total = Model != null ? Model.Sum(x => x.Total) : 0;
+}
+
+<div class="cart-page">
+
+    <div class="cart-header">
+        <div>
+            <span class="cart-badge">TECHSTORE CART</span>
+            <h1>Giỏ hàng của bạn</h1>
+            <p>Kiểm tra sản phẩm trước khi tiến hành thanh toán.</p>
+        </div>
+
+        <a asp-controller="Product" asp-action="Index" class="btn-continue-shopping">
+            ← Tiếp tục mua sắm
+        </a>
+    </div>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="cart-empty">
+            <div class="cart-empty-icon">🛒</div>
+
+            <h2>Giỏ hàng đang trống</h2>
+
+            <p>Bạn chưa thêm sản phẩm nào vào giỏ hàng.</p>
+
+            <a asp-controller="Product" asp-action="Index">
+                Xem sản phẩm
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="cart-layout">
+
+            <div class="cart-list">
+                @foreach (var item in Model)
+                {
+                    <div class="cart-item">
+
+                        <div class="cart-item-image">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" alt="@item.ProductName" />
+                            }
+                            else
+                            {
+                                <div class="cart-no-image">No Image</div>
+                            }
+                        </div>
+
+                        <div class="cart-item-info">
+                            <h3>@item.ProductName</h3>
+
+                            <div class="cart-item-price">
+                                @item.Price.ToString("N0", culture) VNĐ
+                            </div>
+
+                            <div class="cart-quantity">
+                                <a asp-controller="Cart" asp-action="Decrease" asp-route-id="@item.ProductId">-</a>
+                                <span>@item.Quantity</span>
+                                <a asp-controller="Cart" asp-action="Increase" asp-route-id="@item.ProductId">+</a>
+                            </div>
+                        </div>
+
+                        <div class="cart-item-total">
+                            <span>Thành tiền</span>
+
+                            <strong>
+                                @item.Total.ToString("N0", culture) VNĐ
+                            </strong>
+
+                            <a asp-controller="Cart"
+                               asp-action="Remove"
+                               asp-route-id="@item.ProductId"
+                               class="cart-remove">
+                                Xóa
+                            </a>
+                        </div>
+
+                    </div>
+                }
+            </div>
+
+            <div class="cart-summary">
+                <h3>Tóm tắt đơn hàng</h3>
+
+                <div class="summary-row">
+                    <span>Số sản phẩm</span>
+                    <strong>@Model.Sum(x => x.Quantity)</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Tạm tính</span>
+                    <strong>@total.ToString("N0", culture) VNĐ</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Phí vận chuyển</span>
+                    <strong>Miễn phí</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Tổng cộng</span>
+                    <strong>@total.ToString("N0", culture) VNĐ</strong>
+                </div>
+
+                <a asp-controller="Cart" asp-action="Checkout" class="btn-checkout">
+                    Thanh toán
+                </a>
+
+                <a asp-controller="Cart" asp-action="Clear" class="btn-clear-cart">
+                    Xóa giỏ hàng
+                </a>
+            </div>
+
+        </div>
+    }
+
+</div>

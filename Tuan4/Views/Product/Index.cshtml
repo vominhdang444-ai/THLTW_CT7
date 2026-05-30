@@ -1,0 +1,193 @@
+﻿@model IEnumerable<Tuan3.Models.Product>
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Sản phẩm công nghệ";
+
+    var categories = ViewBag.Categories as IEnumerable<Tuan3.Models.Category>;
+    int selectedCategoryId = ViewBag.SelectedCategoryId == null ? 0 : (int)ViewBag.SelectedCategoryId;
+
+    var culture = CultureInfo.GetCultureInfo("vi-VN");
+}
+<div class="tech-page">
+
+    <!-- HERO BANNER -->
+    <section class="tech-hero">
+        <div class="tech-hero-content">
+            <span class="hero-badge">TECH STORE</span>
+            <h1>Khám phá sản phẩm công nghệ mới nhất</h1>
+            <p>
+                Điện thoại, laptop, tai nghe, phụ kiện và nhiều thiết bị công nghệ chất lượng cao.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#products" class="btn-hero-primary">Xem sản phẩm</a>
+                <a href="#categories" class="btn-hero-outline">Danh mục</a>
+            </div>
+        </div>
+
+        <div class="tech-hero-box">
+            <div class="hero-card">
+                <div class="hero-icon">💻</div>
+                <h3>Ưu đãi công nghệ</h3>
+                <p>Giá tốt mỗi ngày cho sinh viên và dân văn phòng.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORY BAR -->
+    <section id="categories" class="category-filter-section">
+
+        <a asp-controller="Product"
+           asp-action="Index"
+           class="category-filter-item @(selectedCategoryId == 0 ? "active" : "")">
+            🛒 Tất cả
+        </a>
+
+        @if (categories != null)
+        {
+            foreach (var category in categories)
+            {
+                <a asp-controller="Product"
+                   asp-action="Index"
+                   asp-route-categoryId="@category.Id"
+                   class="category-filter-item @(selectedCategoryId == category.Id ? "active" : "")">
+                    @GetCategoryIcon(category.Name) @category.Name
+                </a>
+            }
+        }
+
+    </section>
+
+    @functions {
+        public string GetCategoryIcon(string categoryName)
+        {
+            if (categoryName.Contains("Điện thoại")) return "📱";
+            if (categoryName.Contains("Laptop")) return "💻";
+            if (categoryName.Contains("Máy tính bảng")) return "📲";
+            if (categoryName.Contains("Tai nghe")) return "🎧";
+            if (categoryName.Contains("Đồng hồ")) return "⌚";
+            if (categoryName.Contains("Phụ kiện")) return "🔌";
+            if (categoryName.Contains("Màn hình")) return "🖥️";
+            if (categoryName.Contains("Bàn phím")) return "⌨️";
+            if (categoryName.Contains("Chuột")) return "🖱️";
+            if (categoryName.Contains("Thiết bị mạng")) return "📡";
+            if (categoryName.Contains("Máy ảnh")) return "📷";
+
+            return "🛒";
+        }
+    }
+
+    <!-- PRODUCT HEADER -->
+    <section id="products" class="product-header">
+        <div>
+            <h2>Sản phẩm nổi bật</h2>
+            <p>Danh sách các sản phẩm công nghệ đang có trong cửa hàng.</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="productSearch" placeholder="Tìm kiếm sản phẩm..." />
+        </div>
+    </section>
+
+    <!-- PRODUCT GRID -->
+    <section class="product-grid">
+        @foreach (var product in Model)
+        {
+            <div class="product-card"
+                 data-name="@product.Name?.ToLower()"
+                 data-category="@product.Category?.Name?.ToLower()">
+
+                <div class="product-image-box">
+                    @if (!string.IsNullOrEmpty(product.ImageUrl))
+                    {
+                        <img src="@product.ImageUrl" alt="@product.Name" class="product-image" />
+                    }
+                    else
+                    {
+                        <div class="product-no-image">
+                            No Image
+                        </div>
+                    }
+
+                    <span class="product-label">Hot</span>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-category">
+                        @(product.Category?.Name ?? "Chưa có danh mục")
+                    </div>
+
+                    <h3 class="product-name">@product.Name</h3>
+
+                    <p class="product-description">
+                        @product.Description
+                    </p>
+
+                    <div class="product-bottom">
+                        <div class="product-price">
+                            @product.Price.ToString("N0") đ
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <a asp-controller="Cart"
+                           asp-action="AddToCart"
+                           asp-route-id="@product.Id"
+                           class="btn-cart">
+                            🛒 Thêm giỏ
+                        </a>
+
+                        <a asp-controller="Cart"
+                           asp-action="BuyNow"
+                           asp-route-id="@product.Id"
+                           class="btn-buy">
+                            Mua ngay
+                        </a>
+
+                        <a asp-action="Display"
+                           asp-route-id="@product.Id"
+                           class="btn-view">
+                            Xem
+                        </a>
+
+                        <a asp-action="Update"
+                           asp-route-id="@product.Id"
+                           class="btn-edit">
+                            Sửa
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@product.Id"
+                           class="btn-delete">
+                            Xóa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </section>
+
+</div>
+
+@section Scripts {
+    <script>
+        const searchInput = document.getElementById("productSearch");
+        const productCards = document.querySelectorAll(".product-card");
+
+        searchInput.addEventListener("keyup", function () {
+            const keyword = this.value.toLowerCase();
+
+            productCards.forEach(card => {
+                const name = card.dataset.name || "";
+                const category = card.dataset.category || "";
+
+                if (name.includes(keyword) || category.includes(keyword)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    </script>
+}
