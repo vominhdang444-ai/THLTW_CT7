@@ -1,0 +1,171 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="home-page">
+
+    <!-- HERO SECTION -->
+    <section class="home-hero">
+        <div class="home-hero-content">
+            <span class="home-badge">TECH STORE 2026</span>
+
+            <h1>
+                Mua sắm thiết bị công nghệ
+                <span>hiện đại & chất lượng</span>
+            </h1>
+
+            <p>
+                Khám phá điện thoại, laptop, tai nghe, phụ kiện và các thiết bị thông minh
+                với mức giá tốt, bảo hành uy tín và giao hàng nhanh chóng.
+            </p>
+
+            <div class="home-hero-actions">
+                <a asp-controller="Product" asp-action="Index" class="btn-home-primary">
+                    Xem sản phẩm
+                </a>
+
+                <a href="#home-categories" class="btn-home-outline">
+                    Khám phá danh mục
+                </a>
+            </div>
+
+            <div class="home-stats">
+                <div>
+                    <strong>500+</strong>
+                    <span>Sản phẩm</span>
+                </div>
+
+                <div>
+                    <strong>24/7</strong>
+                    <span>Hỗ trợ</span>
+                </div>
+
+                <div>
+                    <strong>100%</strong>
+                    <span>Chính hãng</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-hero-image">
+            <div class="hero-product-card main-card">
+                <div class="hero-product-icon">📱</div>
+                <h3>iPhone 15 Pro Max</h3>
+                <p>Hiệu năng mạnh mẽ, camera chuyên nghiệp</p>
+                <span>9.999.000 đ</span>
+            </div>
+
+            <div class="floating-card card-laptop">
+                💻 Laptop mỏng nhẹ
+            </div>
+
+            <div class="floating-card card-headphone">
+                🎧 Âm thanh sống động
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="home-services">
+        <div class="service-item">
+            <div class="service-icon">🚚</div>
+            <div>
+                <h4>Giao hàng nhanh</h4>
+                <p>Nhận hàng nhanh chóng trong khu vực</p>
+            </div>
+        </div>
+
+        <div class="service-item">
+            <div class="service-icon">🛡️</div>
+            <div>
+                <h4>Bảo hành uy tín</h4>
+                <p>Hỗ trợ bảo hành và đổi trả rõ ràng</p>
+            </div>
+        </div>
+
+        <div class="service-item">
+            <div class="service-icon">💳</div>
+            <div>
+                <h4>Thanh toán dễ dàng</h4>
+                <p>Tiền mặt hoặc chuyển khoản tiện lợi</p>
+            </div>
+        </div>
+
+        <div class="service-item">
+            <div class="service-icon">🎁</div>
+            <div>
+                <h4>Nhiều ưu đãi</h4>
+                <p>Giá tốt cho sinh viên và dân văn phòng</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="home-categories" class="home-section">
+        <div class="home-section-header">
+            <div>
+                <span class="section-subtitle">DANH MỤC</span>
+                <h2>Danh mục nổi bật</h2>
+            </div>
+
+            <a asp-controller="Product" asp-action="Index" class="section-link">
+                Xem tất cả →
+            </a>
+        </div>
+
+        <div class="home-category-grid">
+            <a asp-controller="Product" asp-action="Index" class="home-category-card">
+                <div class="category-icon">📱</div>
+                <h3>Điện thoại</h3>
+                <p>Smartphone mới nhất, hiệu năng mạnh mẽ</p>
+            </a>
+
+            <a asp-controller="Product" asp-action="Index" class="home-category-card">
+                <div class="category-icon">💻</div>
+                <h3>Laptop</h3>
+                <p>Phục vụ học tập, làm việc và thiết kế</p>
+            </a>
+
+            <a asp-controller="Product" asp-action="Index" class="home-category-card">
+                <div class="category-icon">🎧</div>
+                <h3>Tai nghe</h3>
+                <p>Âm thanh chất lượng, chống ồn tốt</p>
+            </a>
+
+            <a asp-controller="Product" asp-action="Index" class="home-category-card">
+                <div class="category-icon">⌚</div>
+                <h3>Đồng hồ</h3>
+                <p>Theo dõi sức khỏe và thông báo thông minh</p>
+            </a>
+
+            <a asp-controller="Product" asp-action="Index" class="home-category-card">
+                <div class="category-icon">🖱️</div>
+                <h3>Phụ kiện</h3>
+                <p>Chuột, bàn phím, sạc, cáp và hub</p>
+            </a>
+
+            <a asp-controller="Product" asp-action="Index" class="home-category-card">
+                <div class="category-icon">🖥️</div>
+                <h3>Màn hình</h3>
+                <p>Màn hình làm việc và giải trí sắc nét</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- DEAL BANNER -->
+    <section class="home-deal-banner">
+        <div>
+            <span>ƯU ĐÃI ĐẶC BIỆT</span>
+            <h2>Giảm giá nhiều sản phẩm công nghệ</h2>
+            <p>
+                Cập nhật các sản phẩm bán chạy với mức giá tốt nhất dành cho học sinh,
+                sinh viên và nhân viên văn phòng.
+            </p>
+        </div>
+
+        <a asp-controller="Product" asp-action="Index">
+            Mua ngay
+        </a>
+    </section>
+
+</div>

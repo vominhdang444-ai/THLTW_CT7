@@ -1,0 +1,181 @@
+﻿@model Tuan3.Models.Product
+
+@{
+    ViewData["Title"] = "Chỉnh sửa sản phẩm";
+}
+
+<div class="edit-product-page">
+
+    <div class="edit-product-header">
+        <div>
+            <span class="edit-badge">TECH STORE ADMIN</span>
+            <h1>Chỉnh sửa sản phẩm</h1>
+            <p>Cập nhật thông tin, giá bán, danh mục và hình ảnh sản phẩm công nghệ.</p>
+        </div>
+
+        <a asp-action="Index" class="btn-back-list">
+            ← Quay lại danh sách
+        </a>
+    </div>
+
+    <div class="edit-product-card">
+
+        <!-- LEFT: FORM -->
+        <div class="edit-form-box">
+            <form asp-action="Update" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="ImageUrl" />
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="form-group-custom">
+                    <label asp-for="Name">Tên sản phẩm</label>
+                    <input asp-for="Name" class="form-control-custom" placeholder="Nhập tên sản phẩm..." />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label asp-for="Price">Giá bán</label>
+                    <input asp-for="Price" class="form-control-custom" placeholder="Nhập giá sản phẩm..." />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label asp-for="Description">Mô tả sản phẩm</label>
+                    <textarea asp-for="Description" class="form-control-custom textarea-custom" placeholder="Nhập mô tả sản phẩm..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label asp-for="CategoryId">Danh mục</label>
+                    <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-control-custom">
+                        <option value="">-- Chọn danh mục --</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label>Hình ảnh sản phẩm mới</label>
+
+                    <div class="file-upload-box">
+                        <input type="file"
+                               name="imageUrl"
+                               id="imageInput"
+                               class="file-input"
+                               accept="image/*" />
+
+                        <label for="imageInput" class="file-label">
+                            <span class="file-icon">📷</span>
+                            <span>
+                                <strong>Chọn ảnh mới</strong>
+                                <small>PNG, JPG, JPEG</small>
+                            </span>
+                        </label>
+                    </div>
+
+                    <small class="form-note">
+                        Nếu không chọn ảnh mới, hệ thống sẽ giữ lại ảnh hiện tại.
+                    </small>
+                </div>
+
+                <div class="edit-actions">
+                    <button type="submit" class="btn-save-product">
+                        💾 Cập nhật sản phẩm
+                    </button>
+
+                    <a asp-action="Index" class="btn-cancel-product">
+                        Hủy
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- RIGHT: PREVIEW -->
+        <div class="edit-preview-box">
+            <div class="preview-title">
+                <h3>Xem trước sản phẩm</h3>
+                <p>Hình ảnh và thông tin hiện tại</p>
+            </div>
+
+            <div class="preview-product-card">
+                <div class="preview-image-wrap">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img id="previewImage"
+                             src="@Model.ImageUrl"
+                             alt="@Model.Name"
+                             class="preview-image" />
+                    }
+                    else
+                    {
+                        <div id="previewNoImage" class="preview-no-image">
+                            Chưa có ảnh
+                        </div>
+
+                        <img id="previewImage"
+                             src=""
+                             alt="@Model.Name"
+                             class="preview-image d-none" />
+                    }
+                </div>
+
+                <div class="preview-info">
+                    <span class="preview-category">
+                        Sản phẩm công nghệ
+                    </span>
+
+                    <h4>@Model.Name</h4>
+
+                    <div class="preview-price">
+                        @Model.Price.ToString("N0") đ
+                    </div>
+
+                    <p>
+                        @Model.Description
+                    </p>
+                </div>
+            </div>
+
+            <div class="edit-tips">
+                <h4>Gợi ý</h4>
+                <ul>
+                    <li>Ảnh nên có kích thước vuông hoặc ngang.</li>
+                    <li>Tên sản phẩm nên ngắn gọn, dễ hiểu.</li>
+                    <li>Mô tả nên nêu điểm nổi bật của sản phẩm.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        const imageInput = document.getElementById("imageInput");
+        const previewImage = document.getElementById("previewImage");
+        const previewNoImage = document.getElementById("previewNoImage");
+
+        imageInput.addEventListener("change", function () {
+            const file = this.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    previewImage.src = e.target.result;
+                    previewImage.classList.remove("d-none");
+
+                    if (previewNoImage) {
+                        previewNoImage.style.display = "none";
+                    }
+                };
+
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+}

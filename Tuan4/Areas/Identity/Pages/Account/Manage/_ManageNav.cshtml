@@ -1,0 +1,35 @@
+﻿@{
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
+}
+
+<ul class="manage-nav-list">
+
+    <li>
+        <a class="manage-nav-link @(currentPage == "/Account/Manage/Index" ? "active" : "")"
+           asp-area="Identity"
+           asp-page="/Account/Manage/Index">
+            <span>👤</span>
+            <span>Thông tin tài khoản</span>
+        </a>
+    </li>
+
+    <li>
+        <a class="manage-nav-link @(currentPage == "/Account/Manage/ChangePassword" ? "active" : "")"
+           asp-area="Identity"
+           asp-page="/Account/Manage/ChangePassword">
+            <span>🔐</span>
+            <span>Đổi mật khẩu</span>
+        </a>
+    </li>
+
+    <li>
+        <a class="manage-nav-link"
+           asp-area=""
+           asp-controller="Home"
+           asp-action="Index">
+            <span>🏠</span>
+            <span>Về trang chủ</span>
+        </a>
+    </li>
+
+</ul>

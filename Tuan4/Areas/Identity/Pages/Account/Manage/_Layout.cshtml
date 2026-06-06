@@ -1,0 +1,40 @@
+﻿@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="manage-page-wrapper">
+    <div class="container">
+
+        <div class="manage-topbar">
+            <div>
+                <span class="manage-badge">TECHSTORE ACCOUNT CENTER</span>
+                <h1>Quản lý tài khoản</h1>
+                <p>
+                    Cập nhật thông tin cá nhân, đổi mật khẩu và quản lý tài khoản TechStore của bạn.
+                </p>
+            </div>
+        </div>
+
+        <div class="manage-dashboard">
+
+            <aside class="manage-sidebar-card">
+                <div class="manage-sidebar-title">
+                    <h3>Tài khoản</h3>
+                    <p>Chọn chức năng cần quản lý</p>
+                </div>
+
+                <partial name="_ManageNav" />
+            </aside>
+
+            <section class="manage-content-card">
+                @RenderBody()
+            </section>
+
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

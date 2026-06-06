@@ -1,0 +1,194 @@
+﻿@page
+@model Tuan3.Areas.Identity.Pages.Account.Manage.IndexModel
+
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+
+    var avatar = string.IsNullOrEmpty(Model.AvatarUrl)
+        ? ""
+        : Model.AvatarUrl;
+}
+
+<div class="profile-page">
+
+    <div class="profile-hero">
+        <div>
+            <span class="profile-badge">TECHSTORE ACCOUNT</span>
+            <h1>Hồ sơ cá nhân</h1>
+            <p>
+                Xem và cập nhật thông tin cá nhân của bạn tại TechStore.
+            </p>
+        </div>
+
+        <div class="profile-avatar">
+            @if (!string.IsNullOrEmpty(avatar))
+            {
+                <img src="@avatar" alt="Ảnh đại diện" />
+            }
+            else
+            {
+                <span>👤</span>
+            }
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="profile-alert-success">
+            @Model.StatusMessage
+        </div>
+    }
+
+    <div class="profile-layout">
+
+        <div class="profile-card">
+            <h2>Cập nhật thông tin</h2>
+
+            <form method="post"
+                  enctype="multipart/form-data"
+                  class="profile-form">
+
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="avatar-upload-box">
+                    <div class="avatar-preview">
+                        @if (!string.IsNullOrEmpty(avatar))
+                        {
+                            <img src="@avatar" alt="Ảnh đại diện" />
+                        }
+                        else
+                        {
+                            <span>👤</span>
+                        }
+                    </div>
+
+                    <div class="avatar-upload-content">
+                        <h3>Thay đổi ảnh đại diện</h3>
+                        <p>Chọn ảnh JPG, PNG hoặc WEBP. Dung lượng tối đa 2MB.</p>
+
+                        <input asp-for="AvatarFile"
+                               type="file"
+                               accept="image/png,image/jpeg,image/webp"
+                               class="form-control avatar-input" />
+                    </div>
+                </div>
+
+                <div class="profile-form-grid">
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.FullName"
+                               class="form-control"
+                               placeholder="Họ tên" />
+                        <label asp-for="Input.FullName">Họ tên</label>
+                        <span asp-validation-for="Input.FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input value="@Model.Email"
+                               class="form-control"
+                               placeholder="Email"
+                               disabled />
+                        <label>Email</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.PhoneNumber"
+                               class="form-control"
+                               placeholder="Số điện thoại" />
+                        <label asp-for="Input.PhoneNumber">Số điện thoại</label>
+                        <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Age"
+                               class="form-control"
+                               placeholder="Tuổi" />
+                        <label asp-for="Input.Age">Tuổi</label>
+                        <span asp-validation-for="Input.Age" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating mb-3 profile-address-field">
+                        <input asp-for="Input.Address"
+                               class="form-control"
+                               placeholder="Địa chỉ" />
+                        <label asp-for="Input.Address">Địa chỉ</label>
+                        <span asp-validation-for="Input.Address" class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="profile-actions">
+                    <button type="submit" class="profile-save-btn">
+                        💾 Lưu thay đổi
+                    </button>
+
+                    <a asp-area="Identity"
+                       asp-page="/Account/Manage/ChangePassword"
+                       class="profile-change-password-btn">
+                        🔐 Đổi mật khẩu
+                    </a>
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Index"
+                       class="profile-home-btn">
+                        🏠 Về trang chủ
+                    </a>
+                </div>
+
+            </form>
+        </div>
+
+        <div class="profile-side-card">
+            <h3>Thông tin tài khoản</h3>
+
+            <div class="profile-status">
+                <div class="status-icon">✓</div>
+                <div>
+                    <strong>Đang hoạt động</strong>
+                    <p>Tài khoản của bạn đã đăng nhập thành công.</p>
+                </div>
+            </div>
+
+            <div class="profile-summary-list">
+
+                <div class="profile-summary-item">
+                    <span>Email</span>
+                    <strong>@Model.Email</strong>
+                </div>
+
+                <div class="profile-summary-item">
+                    <span>Vai trò</span>
+                    <strong>
+                        @if (Model.Roles != null && Model.Roles.Count > 0)
+                        {
+                            @string.Join(", ", Model.Roles)
+                        }
+                        else
+                        {
+                            <text>Chưa có quyền</text>
+                        }
+                    </strong>
+                </div>
+
+                <div class="profile-summary-item">
+                    <span>Ảnh đại diện</span>
+                    <strong>
+                        @(string.IsNullOrEmpty(Model.AvatarUrl) ? "Chưa cập nhật" : "Đã cập nhật")
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="profile-note">
+                Ảnh đại diện sẽ được hiển thị trên hồ sơ cá nhân và thanh tài khoản của bạn.
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

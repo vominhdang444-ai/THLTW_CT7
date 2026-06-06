@@ -1,0 +1,102 @@
+﻿@model Tuan3.Models.Product
+
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+}
+
+<div class="delete-product-page">
+
+    <div class="delete-breadcrumb">
+        <a asp-action="Index">Sản phẩm</a>
+        <span>/</span>
+        <span>Xóa sản phẩm</span>
+    </div>
+
+    <div class="delete-product-card">
+
+        <div class="delete-warning-box">
+            <div class="warning-icon">!</div>
+
+            <h1>Xóa sản phẩm</h1>
+
+            <p>
+                Bạn có chắc chắn muốn xóa sản phẩm này không?
+                Hành động này không thể hoàn tác sau khi xác nhận.
+            </p>
+        </div>
+
+        <div class="delete-product-content">
+
+            <div class="delete-image-box">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="@Model.Name" class="delete-product-image" />
+                }
+                else
+                {
+                    <div class="delete-no-image">
+                        Chưa có ảnh
+                    </div>
+                }
+            </div>
+
+            <div class="delete-info-box">
+                <span class="delete-category">
+                    @(Model.Category?.Name ?? "Chưa có danh mục")
+                </span>
+
+                <h2>@Model.Name</h2>
+
+                <div class="delete-price">
+                    @Model.Price.ToString("N0") đ
+                </div>
+
+                <p class="delete-description">
+                    @Model.Description
+                </p>
+
+                <div class="delete-info-grid">
+                    <div class="delete-info-item">
+                        <span>Mã sản phẩm</span>
+                        <strong>#@Model.Id</strong>
+                    </div>
+
+                    <div class="delete-info-item">
+                        <span>Danh mục</span>
+                        <strong>@(Model.Category?.Name ?? "Chưa có")</strong>
+                    </div>
+
+                    <div class="delete-info-item">
+                        <span>Trạng thái</span>
+                        <strong>Sắp xóa</strong>
+                    </div>
+                </div>
+
+                <div class="delete-alert">
+                    <strong>Cảnh báo:</strong>
+                    Sản phẩm sẽ bị xóa khỏi danh sách hiển thị trên website.
+                </div>
+
+                <form asp-action="Delete" method="post" class="delete-actions">
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" asp-for="Id" />
+
+                    <button type="submit" class="btn-confirm-delete">
+                        Xác nhận xóa
+                    </button>
+
+                    <a asp-action="Display" asp-route-id="@Model.Id" class="btn-view-product">
+                        Xem lại sản phẩm
+                    </a>
+
+                    <a asp-action="Index" class="btn-cancel-delete">
+                        Hủy
+                    </a>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+</div>

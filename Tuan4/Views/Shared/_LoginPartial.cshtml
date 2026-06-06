@@ -1,0 +1,70 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Tuan3.Models
+
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    var currentUser = await UserManager.GetUserAsync(User);
+    var displayName = !string.IsNullOrEmpty(currentUser?.FullName)
+        ? currentUser.FullName
+        : UserManager.GetUserName(User);
+
+    <div class="login-partial-box">
+
+        <a class="login-user"
+           asp-area="Identity"
+           asp-page="/Account/Manage/Index">
+
+            @if (!string.IsNullOrEmpty(currentUser?.AvatarUrl))
+            {
+                <img src="@currentUser.AvatarUrl" class="header-avatar" alt="Avatar" />
+            }
+            else
+            {
+                <span>👤</span>
+            }
+
+            <span>@displayName</span>
+        </a>
+
+        <a class="change-password-btn"
+           asp-area="Identity"
+           asp-page="/Account/Manage/ChangePassword">
+            🔐 Đổi mật khẩu
+        </a>
+
+        <form id="logoutForm"
+              asp-area="Identity"
+              asp-page="/Account/Logout"
+              asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+              method="post"
+              class="logout-form">
+
+            <button id="logout" type="submit" class="logout-btn">
+                Đăng xuất
+            </button>
+
+        </form>
+
+    </div>
+}
+else
+{
+    <div class="login-partial-box">
+
+        <a class="register-btn"
+           asp-area="Identity"
+           asp-page="/Account/Register">
+            Đăng ký
+        </a>
+
+        <a class="login-btn"
+           asp-area="Identity"
+           asp-page="/Account/Login">
+            Đăng nhập
+        </a>
+
+    </div>
+}

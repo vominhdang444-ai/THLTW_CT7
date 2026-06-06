@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<div class="order-success-page">
+
+    <div class="order-success-card">
+        <div class="success-icon">✓</div>
+
+        <h1>Đặt hàng thành công!</h1>
+
+        <p>
+            Cảm ơn bạn đã mua hàng tại TechStore.
+            Đơn hàng của bạn đã được ghi nhận.
+        </p>
+
+        <div class="success-actions">
+            <a asp-controller="Product" asp-action="Index" class="btn-success-shopping">
+                Tiếp tục mua sắm
+            </a>
+
+            <a asp-controller="Home" asp-action="Index" class="btn-success-home">
+                Về trang chủ
+            </a>
+        </div>
+    </div>
+
+</div>

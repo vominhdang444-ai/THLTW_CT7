@@ -1,0 +1,189 @@
+﻿@model Tuan3.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="product-detail-page">
+
+    <div class="breadcrumb-custom">
+        <a asp-action="Index">Sản phẩm</a>
+        <span>/</span>
+        <span>@Model.Name</span>
+    </div>
+
+    <div class="product-detail-card">
+
+        <!-- LEFT: IMAGE -->
+        <div class="product-detail-image-box">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" alt="@Model.Name" class="product-detail-image" />
+            }
+            else
+            {
+                <div class="product-detail-no-image">
+                    Chưa có ảnh
+                </div>
+            }
+
+            <div class="product-mini-gallery">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <div class="mini-image active">
+                        <img src="@Model.ImageUrl" alt="@Model.Name" />
+                    </div>
+                }
+
+                @if (Model.Images != null && Model.Images.Any())
+                {
+                    foreach (var image in Model.Images)
+                    {
+                        <div class="mini-image">
+                            <img src="@image.Url" alt="@Model.Name" />
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <!-- RIGHT: INFO -->
+        <div class="product-detail-info">
+
+            <div class="product-detail-category">
+                @(Model.Category?.Name ?? "Chưa có danh mục")
+            </div>
+
+            <h1>@Model.Name</h1>
+
+            <div class="product-rating">
+                <span>★★★★★</span>
+                <small>4.9 | Đã bán 128</small>
+            </div>
+
+            <div class="product-detail-price">
+                @Model.Price.ToString("N0") đ
+            </div>
+
+            <p class="product-detail-description">
+                @Model.Description
+            </p>
+
+            <div class="product-policy-grid">
+                <div class="policy-item">
+                    <div class="policy-icon">🚚</div>
+                    <div>
+                        <strong>Miễn phí giao hàng</strong>
+                        <span>Cho đơn hàng trong khu vực</span>
+                    </div>
+                </div>
+
+                <div class="policy-item">
+                    <div class="policy-icon">🛡️</div>
+                    <div>
+                        <strong>Bảo hành chính hãng</strong>
+                        <span>Hỗ trợ đổi trả theo quy định</span>
+                    </div>
+                </div>
+
+                <div class="policy-item">
+                    <div class="policy-icon">💳</div>
+                    <div>
+                        <strong>Thanh toán linh hoạt</strong>
+                        <span>Tiền mặt hoặc chuyển khoản</span>
+                    </div>
+                </div>
+
+                <div class="policy-item">
+                    <div class="policy-icon">🎁</div>
+                    <div>
+                        <strong>Ưu đãi sinh viên</strong>
+                        <span>Giá tốt cho sản phẩm công nghệ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-quantity-box">
+                <span>Số lượng:</span>
+
+                <div class="quantity-control">
+                    <button type="button" onclick="decreaseQuantity()">-</button>
+                    <input type="text" id="quantityInput" value="1" readonly />
+                    <button type="button" onclick="increaseQuantity()">+</button>
+                </div>
+            </div>
+
+            <div class="product-detail-actions">
+                <a href="#" class="btn-add-cart">
+                    🛒 Thêm vào giỏ hàng
+                </a>
+
+                <a asp-action="Update" asp-route-id="@Model.Id" class="btn-update">
+                    Sửa sản phẩm
+                </a>
+
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn-remove">
+                    Xóa
+                </a>
+            </div>
+
+            <a asp-action="Index" class="back-link">
+                ← Quay lại danh sách sản phẩm
+            </a>
+        </div>
+    </div>
+
+    <!-- PRODUCT DESCRIPTION SECTION -->
+    <div class="product-extra-section">
+        <h2>Thông tin sản phẩm</h2>
+
+        <div class="extra-content">
+            <p>
+                <strong>@Model.Name</strong> là sản phẩm thuộc danh mục
+                <strong>@(Model.Category?.Name ?? "Đồ công nghệ")</strong>, phù hợp cho nhu cầu học tập,
+                làm việc, giải trí và sử dụng hằng ngày.
+            </p>
+
+            <div class="spec-grid">
+                <div class="spec-item">
+                    <span>Tên sản phẩm</span>
+                    <strong>@Model.Name</strong>
+                </div>
+
+                <div class="spec-item">
+                    <span>Giá bán</span>
+                    <strong>@Model.Price.ToString("N0") đ</strong>
+                </div>
+
+                <div class="spec-item">
+                    <span>Danh mục</span>
+                    <strong>@(Model.Category?.Name ?? "Chưa có")</strong>
+                </div>
+
+                <div class="spec-item">
+                    <span>Tình trạng</span>
+                    <strong>Còn hàng</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        function increaseQuantity() {
+            const input = document.getElementById("quantityInput");
+            input.value = parseInt(input.value) + 1;
+        }
+
+        function decreaseQuantity() {
+            const input = document.getElementById("quantityInput");
+            const currentValue = parseInt(input.value);
+
+            if (currentValue > 1) {
+                input.value = currentValue - 1;
+            }
+        }
+    </script>
+}

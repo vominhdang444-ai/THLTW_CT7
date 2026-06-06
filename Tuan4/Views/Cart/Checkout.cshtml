@@ -1,0 +1,83 @@
+﻿@model List<Tuan3.Models.CartItem>
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Thanh toán";
+
+    var culture = CultureInfo.GetCultureInfo("vi-VN");
+    decimal total = Model != null ? Model.Sum(x => x.Total) : 0;
+}
+
+<div class="checkout-page">
+
+    <div class="checkout-card">
+
+        <div class="checkout-info">
+            <span class="cart-badge">CHECKOUT</span>
+
+            <h1>Thanh toán đơn hàng</h1>
+
+            <p>Vui lòng nhập thông tin nhận hàng để hoàn tất đơn hàng.</p>
+
+            <form asp-controller="Cart" asp-action="ConfirmCheckout" method="post">
+                @Html.AntiForgeryToken()
+
+                <div class="checkout-form-group">
+                    <label>Họ tên</label>
+                    <input type="text" name="CustomerName" required placeholder="Nhập họ tên..." />
+                </div>
+
+                <div class="checkout-form-group">
+                    <label>Số điện thoại</label>
+                    <input type="text" name="Phone" required placeholder="Nhập số điện thoại..." />
+                </div>
+
+                <div class="checkout-form-group">
+                    <label>Địa chỉ nhận hàng</label>
+                    <textarea name="Address" required placeholder="Nhập địa chỉ nhận hàng..."></textarea>
+                </div>
+
+                <div class="checkout-form-group">
+                    <label>Ghi chú</label>
+                    <textarea name="Note" placeholder="Ghi chú thêm nếu có..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-confirm-order">
+                    Xác nhận đặt hàng
+                </button>
+            </form>
+        </div>
+
+        <div class="checkout-summary">
+            <h3>Đơn hàng của bạn</h3>
+
+            @if (Model != null && Model.Count > 0)
+            {
+                foreach (var item in Model)
+                {
+                    <div class="checkout-item">
+                        <div>
+                            <strong>@item.ProductName</strong>
+                            <span>Số lượng: @item.Quantity</span>
+                        </div>
+
+                        <p>
+                            @item.Total.ToString("N0", culture) VNĐ
+                        </p>
+                    </div>
+                }
+            }
+
+            <div class="checkout-total">
+                <span>Tổng thanh toán</span>
+                <strong>@total.ToString("N0", culture) VNĐ</strong>
+            </div>
+
+            <a asp-controller="Cart" asp-action="Index" class="btn-clear-cart">
+                Quay lại giỏ hàng
+            </a>
+        </div>
+
+    </div>
+
+</div>
