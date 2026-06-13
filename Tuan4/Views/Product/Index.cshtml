@@ -9,6 +9,7 @@
 
     var culture = CultureInfo.GetCultureInfo("vi-VN");
 }
+
 <div class="tech-page">
 
     <!-- HERO BANNER -->
@@ -38,7 +39,8 @@
     <!-- CATEGORY BAR -->
     <section id="categories" class="category-filter-section">
 
-        <a asp-controller="Product"
+        <a asp-area=""
+           asp-controller="Product"
            asp-action="Index"
            class="category-filter-item @(selectedCategoryId == 0 ? "active" : "")">
             🛒 Tất cả
@@ -48,11 +50,12 @@
         {
             foreach (var category in categories)
             {
-                <a asp-controller="Product"
+                <a asp-area=""
+                   asp-controller="Product"
                    asp-action="Index"
                    asp-route-categoryId="@category.Id"
                    class="category-filter-item @(selectedCategoryId == category.Id ? "active" : "")">
-                    @GetCategoryIcon(category.Name) @category.Name
+                    @GetCategoryIcon(category.Name ?? "") @category.Name
                 </a>
             }
         }
@@ -90,6 +93,20 @@
         </div>
     </section>
 
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
     <!-- PRODUCT GRID -->
     <section class="product-grid">
         @foreach (var product in Model)
@@ -98,20 +115,28 @@
                  data-name="@product.Name?.ToLower()"
                  data-category="@product.Category?.Name?.ToLower()">
 
-                <div class="product-image-box">
-                    @if (!string.IsNullOrEmpty(product.ImageUrl))
-                    {
-                        <img src="@product.ImageUrl" alt="@product.Name" class="product-image" />
-                    }
-                    else
-                    {
-                        <div class="product-no-image">
-                            No Image
-                        </div>
-                    }
+                <!-- Bấm vào hình để xem chi tiết -->
+                <a asp-area=""
+                   asp-controller="Product"
+                   asp-action="Display"
+                   asp-route-id="@product.Id"
+                   class="product-image-link">
 
-                    <span class="product-label">Hot</span>
-                </div>
+                    <div class="product-image-box">
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                        {
+                            <img src="@product.ImageUrl" alt="@product.Name" class="product-image" />
+                        }
+                        else
+                        {
+                            <div class="product-no-image">
+                                No Image
+                            </div>
+                        }
+
+                        <span class="product-label">Hot</span>
+                    </div>
+                </a>
 
                 <div class="product-info">
                     <div class="product-category">
@@ -131,37 +156,66 @@
                     </div>
 
                     <div class="product-actions">
-                        <a asp-controller="Cart"
-                           asp-action="AddToCart"
-                           asp-route-id="@product.Id"
-                           class="btn-cart">
-                            🛒 Thêm giỏ
-                        </a>
 
-                        <a asp-controller="Cart"
-                           asp-action="BuyNow"
-                           asp-route-id="@product.Id"
-                           class="btn-buy">
-                            Mua ngay
-                        </a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-area=""
+                               asp-controller="Product"
+                               asp-action="Update"
+                               asp-route-id="@product.Id"
+                               class="btn-edit">
+                                Sửa
+                            </a>
 
-                        <a asp-action="Display"
-                           asp-route-id="@product.Id"
-                           class="btn-view">
-                            Xem
-                        </a>
+                            <a asp-area=""
+                               asp-controller="Product"
+                               asp-action="Delete"
+                               asp-route-id="@product.Id"
+                               class="btn-delete">
+                                Xóa
+                            </a>
+                        }
+                        else if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <form asp-area=""
+                                  asp-controller="Cart"
+                                  asp-action="AddToCart"
+                                  method="post"
+                                  class="product-action-form">
+                                @Html.AntiForgeryToken()
 
-                        <a asp-action="Update"
-                           asp-route-id="@product.Id"
-                           class="btn-edit">
-                            Sửa
-                        </a>
+                                <input type="hidden" name="productId" value="@product.Id" />
+                                <input type="hidden" name="quantity" value="1" />
 
-                        <a asp-action="Delete"
-                           asp-route-id="@product.Id"
-                           class="btn-delete">
-                            Xóa
-                        </a>
+                                <button type="submit" class="btn-cart">
+                                    🛒 Thêm giỏ
+                                </button>
+                            </form>
+
+                            <form asp-area=""
+                                  asp-controller="Cart"
+                                  asp-action="BuyNow"
+                                  method="post"
+                                  class="product-action-form">
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden" name="productId" value="@product.Id" />
+                                <input type="hidden" name="quantity" value="1" />
+
+                                <button type="submit" class="btn-buy">
+                                    Mua ngay
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-area="Identity"
+                               asp-page="/Account/Login"
+                               class="btn-cart action-full">
+                                🛒 Đăng nhập để mua
+                            </a>
+                        }
+
                     </div>
                 </div>
             </div>

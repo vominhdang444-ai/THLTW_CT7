@@ -1,0 +1,76 @@
+﻿@model EditUserViewModel
+
+@{
+    ViewData["Title"] = "Cập nhật người dùng";
+}
+
+<div class="container mt-4">
+    <h2>Cập nhật người dùng</h2>
+    <hr />
+
+    <form asp-area="Admin" asp-controller="Users" asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input asp-for="Email" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Họ tên</label>
+            <input asp-for="FullName" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Địa chỉ</label>
+            <input asp-for="Address" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Tuổi</label>
+            <input asp-for="Age" class="form-control" />
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="EmailConfirmed" class="form-check-input" />
+            <label asp-for="EmailConfirmed" class="form-check-label">
+                Đã xác nhận email
+            </label>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Vai trò</label>
+
+            @foreach (var role in Model.AllRoles)
+            {
+                <div class="form-check">
+                    <input type="checkbox"
+                           name="SelectedRoles"
+                           value="@role"
+                           class="form-check-input"
+                    @(Model.SelectedRoles.Contains(role) ? "checked" : "") />
+
+                    <label class="form-check-label">
+                        @role
+                    </label>
+                </div>
+            }
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Lưu thay đổi
+        </button>
+
+        <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="btn btn-secondary">
+            Quay lại
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

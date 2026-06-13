@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
+using Tuan3.Areas.Identity.Pages.Account.Services;
 using Tuan3.Models;
 using Tuan3.Repositories;
 
@@ -12,10 +14,22 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 {
-    options.SignIn.RequireConfirmedAccount = false;
+    // B?t bu?c xác nh?n email m?i ???c ??ng nh?p
+    options.SignIn.RequireConfirmedAccount = true;
+
+    // Không cho ??ng ký trùng email
+    options.User.RequireUniqueEmail = true;
+
+    // C?u hình m?t kh?u
+    options.Password.RequireDigit = true;
+    options.Password.RequireLowercase = true;
+    options.Password.RequireUppercase = true;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequiredLength = 6;
 })
 .AddRoles<IdentityRole>()
-.AddEntityFrameworkStores<ApplicationDbContext>();
+.AddEntityFrameworkStores<ApplicationDbContext>()
+.AddDefaultTokenProviders();
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -27,6 +41,13 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.SlidingExpiration = true;
 });
 
+// C?u hình g?i email th?t
+builder.Services.Configure<EmailSettings>(
+    builder.Configuration.GetSection("EmailSettings")
+);
+
+builder.Services.AddTransient<IEmailSender, EmailSender>();
+
 builder.Services.AddScoped<IProductRepository, EFProductRepository>();
 builder.Services.AddScoped<ICategoryRepository, EFCategoryRepository>();
 
@@ -34,7 +55,7 @@ builder.Services.AddSession();
 
 var app = builder.Build();
 
-/* T?o role Admin/User và tài kho?n admin m?c ??nh */
+// T?o role Admin/User và tài kho?n admin m?c ??nh
 await SeedRolesAndAdminAsync(app);
 
 if (!app.Environment.IsDevelopment())
@@ -107,6 +128,12 @@ async Task SeedRolesAndAdminAsync(WebApplication app)
     }
     else
     {
+        if (!adminUser.EmailConfirmed)
+        {
+            adminUser.EmailConfirmed = true;
+            await userManager.UpdateAsync(adminUser);
+        }
+
         if (!await userManager.IsInRoleAsync(adminUser, "Admin"))
         {
             await userManager.AddToRoleAsync(adminUser, "Admin");

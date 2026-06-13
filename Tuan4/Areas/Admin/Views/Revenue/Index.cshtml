@@ -1,0 +1,178 @@
+﻿@model Tuan3.Areas.Admin.Models.RevenueDashboardViewModel
+@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Dashboard doanh thu";
+
+    var labelsJson = JsonSerializer.Serialize(Model.RevenueLabels);
+    var dataJson = JsonSerializer.Serialize(Model.RevenueData);
+}
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Dashboard doanh thu</h2>
+            <p class="text-muted mb-0">
+                Theo dõi hiệu suất kinh doanh và sản phẩm bán chạy.
+            </p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Orders"
+           asp-action="Index"
+           class="btn btn-outline-primary">
+            Quản lý đơn hàng
+        </a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Tổng doanh thu</p>
+                    <h3 class="fw-bold text-danger">
+                        @Model.TotalRevenue.ToString("N0") đ
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Tổng đơn hàng</p>
+                    <h3 class="fw-bold">
+                        @Model.TotalOrders
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <p class="text-muted mb-1">AOV</p>
+                    <h3 class="fw-bold text-primary">
+                        @Model.AverageOrderValue.ToString("N0") đ
+                    </h3>
+                    <small class="text-muted">Giá trị đơn hàng trung bình</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Tỷ lệ chuyển đổi</p>
+                    <h3 class="fw-bold text-success">
+                        @Model.ConversionRate.ToString("N2")%
+                    </h3>
+                    <small class="text-muted">Tính theo đơn đã giao / tổng đơn</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <strong>Xu hướng doanh thu 7 ngày gần nhất</strong>
+                </div>
+
+                <div class="card-body">
+                    <canvas id="revenueChart" height="120"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <strong>Top sản phẩm bán chạy</strong>
+                </div>
+
+                <div class="card-body">
+                    @if (!Model.TopProducts.Any())
+                    {
+                        <div class="text-muted text-center py-3">
+                            Chưa có dữ liệu bán hàng.
+                        </div>
+                    }
+                    else
+                    {
+                        int index = 1;
+
+                        foreach (var product in Model.TopProducts)
+                        {
+                            <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                                <div>
+                                    <strong>#@index @product.ProductName</strong>
+                                    <br />
+                                    <small class="text-muted">
+                                        Đã bán: @product.QuantitySold sản phẩm
+                                    </small>
+                                </div>
+
+                                <span class="fw-bold text-danger">
+                                    @product.Revenue.ToString("N0") đ
+                                </span>
+                            </div>
+
+                            index++;
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const labels = @Html.Raw(labelsJson);
+        const revenueData = @Html.Raw(dataJson);
+
+        const ctx = document.getElementById('revenueChart');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Doanh thu',
+                    data: revenueData,
+                    borderWidth: 3,
+                    tension: 0.35,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return context.raw.toLocaleString('vi-VN') + ' đ';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        ticks: {
+                            callback: function (value) {
+                                return value.toLocaleString('vi-VN') + ' đ';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}

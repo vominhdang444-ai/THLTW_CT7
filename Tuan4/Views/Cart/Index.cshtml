@@ -1,127 +1,259 @@
-﻿@model List<Tuan3.Models.CartItem>
-@using System.Globalization
+﻿@model Tuan3.Models.CartPageViewModel
 
 @{
     ViewData["Title"] = "Giỏ hàng";
-
-    var culture = CultureInfo.GetCultureInfo("vi-VN");
-    decimal total = Model != null ? Model.Sum(x => x.Total) : 0;
 }
 
-<div class="cart-page">
+<div class="container mt-4">
+    <h2 class="mb-4">Giỏ hàng của bạn</h2>
 
-    <div class="cart-header">
-        <div>
-            <span class="cart-badge">TECHSTORE CART</span>
-            <h1>Giỏ hàng của bạn</h1>
-            <p>Kiểm tra sản phẩm trước khi tiến hành thanh toán.</p>
-        </div>
-
-        <a asp-controller="Product" asp-action="Index" class="btn-continue-shopping">
-            ← Tiếp tục mua sắm
-        </a>
-    </div>
-
-    @if (Model == null || Model.Count == 0)
+    @if (TempData["Success"] != null)
     {
-        <div class="cart-empty">
-            <div class="cart-empty-icon">🛒</div>
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
 
-            <h2>Giỏ hàng đang trống</h2>
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
 
-            <p>Bạn chưa thêm sản phẩm nào vào giỏ hàng.</p>
-
-            <a asp-controller="Product" asp-action="Index">
-                Xem sản phẩm
-            </a>
+    @if (!Model.Items.Any())
+    {
+        <div class="alert alert-info">
+            Giỏ hàng của bạn đang trống.
         </div>
     }
     else
     {
-        <div class="cart-layout">
-
-            <div class="cart-list">
-                @foreach (var item in Model)
+        <div class="row">
+            <div class="col-md-8">
+                @foreach (var item in Model.Items)
                 {
-                    <div class="cart-item">
+                    <div class="card mb-3 shadow-sm">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-2">
+                                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                    {
+                                        <img src="@item.ImageUrl"
+                                             class="img-fluid rounded"
+                                             style="height:90px; width:90px; object-fit:cover;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="bg-light text-muted d-flex align-items-center justify-content-center"
+                                             style="height:90px; width:90px;">
+                                            No image
+                                        </div>
+                                    }
+                                </div>
 
-                        <div class="cart-item-image">
-                            @if (!string.IsNullOrEmpty(item.ImageUrl))
-                            {
-                                <img src="@item.ImageUrl" alt="@item.ProductName" />
-                            }
-                            else
-                            {
-                                <div class="cart-no-image">No Image</div>
-                            }
-                        </div>
+                                <div class="col-md-4">
+                                    <h5>@item.ProductName</h5>
+                                    <p class="text-danger fw-bold mb-0">
+                                        @item.Price.ToString("N0") VNĐ
+                                    </p>
+                                </div>
 
-                        <div class="cart-item-info">
-                            <h3>@item.ProductName</h3>
+                                <div class="col-md-3">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <form asp-controller="Cart" asp-action="Decrease" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="productId" value="@item.ProductId" />
+                                            <button type="submit" class="btn btn-outline-secondary btn-sm">
+                                                -
+                                            </button>
+                                        </form>
 
-                            <div class="cart-item-price">
-                                @item.Price.ToString("N0", culture) VNĐ
+                                        <span class="fw-bold">@item.Quantity</span>
+
+                                        <form asp-controller="Cart" asp-action="Increase" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="productId" value="@item.ProductId" />
+                                            <button type="submit" class="btn btn-outline-secondary btn-sm">
+                                                +
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2">
+                                    <strong>
+                                        @((item.Price * item.Quantity).ToString("N0")) VNĐ
+                                    </strong>
+                                </div>
+
+                                <div class="col-md-1">
+                                    <form asp-controller="Cart"
+                                          asp-action="Remove"
+                                          method="post"
+                                          onsubmit="return confirm('Bạn có chắc muốn xóa sản phẩm này?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="productId" value="@item.ProductId" />
+
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            Xóa
+                                        </button>
+                                    </form>
+                                </div>
                             </div>
-
-                            <div class="cart-quantity">
-                                <a asp-controller="Cart" asp-action="Decrease" asp-route-id="@item.ProductId">-</a>
-                                <span>@item.Quantity</span>
-                                <a asp-controller="Cart" asp-action="Increase" asp-route-id="@item.ProductId">+</a>
-                            </div>
                         </div>
-
-                        <div class="cart-item-total">
-                            <span>Thành tiền</span>
-
-                            <strong>
-                                @item.Total.ToString("N0", culture) VNĐ
-                            </strong>
-
-                            <a asp-controller="Cart"
-                               asp-action="Remove"
-                               asp-route-id="@item.ProductId"
-                               class="cart-remove">
-                                Xóa
-                            </a>
-                        </div>
-
                     </div>
                 }
             </div>
 
-            <div class="cart-summary">
-                <h3>Tóm tắt đơn hàng</h3>
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white">
+                        <strong>Tóm tắt đơn hàng</strong>
+                    </div>
 
-                <div class="summary-row">
-                    <span>Số sản phẩm</span>
-                    <strong>@Model.Sum(x => x.Quantity)</strong>
+                    <div class="card-body">
+                        <form asp-controller="Cart" asp-action="ApplyCoupon" method="post" class="mb-3">
+                            @Html.AntiForgeryToken()
+
+                            <label class="form-label">Mã khuyến mãi</label>
+
+                            <div class="input-group">
+                                <input type="text"
+                                       name="couponCode"
+                                       value="@Model.CouponCode"
+                                       class="form-control"
+                                       placeholder="Nhập mã giảm giá" />
+
+                                <button type="submit" class="btn btn-primary">
+                                    Áp dụng
+                                </button>
+                            </div>
+
+                            <small class="text-muted">
+                                Gợi ý: TECH10, SALE50, FREESHIP
+                            </small>
+                        </form>
+
+                        @if (!string.IsNullOrEmpty(Model.CouponCode))
+                        {
+                            <form asp-controller="Cart" asp-action="RemoveCoupon" method="post" class="mb-3">
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit" class="btn btn-outline-danger btn-sm">
+                                    Xóa mã giảm giá
+                                </button>
+                            </form>
+                        }
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tổng tiền hàng:</span>
+                            <strong>@Model.SubTotal.ToString("N0") VNĐ</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Phí vận chuyển:</span>
+                            <strong>@Model.ShippingFee.ToString("N0") VNĐ</strong>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Giảm giá:</span>
+                            <strong class="text-success">
+                                -@Model.Discount.ToString("N0") VNĐ
+                            </strong>
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="fw-bold">Tổng thanh toán:</span>
+                            <strong class="text-danger">
+                                @Model.GrandTotal.ToString("N0") VNĐ
+                            </strong>
+                        </div>
+
+                        <a asp-controller="Checkout"
+                           asp-action="Index"
+                           class="btn btn-danger w-100">
+                            Tiến hành thanh toán
+                        </a>
+                    </div>
                 </div>
-
-                <div class="summary-row">
-                    <span>Tạm tính</span>
-                    <strong>@total.ToString("N0", culture) VNĐ</strong>
-                </div>
-
-                <div class="summary-row">
-                    <span>Phí vận chuyển</span>
-                    <strong>Miễn phí</strong>
-                </div>
-
-                <div class="summary-total">
-                    <span>Tổng cộng</span>
-                    <strong>@total.ToString("N0", culture) VNĐ</strong>
-                </div>
-
-                <a asp-controller="Cart" asp-action="Checkout" class="btn-checkout">
-                    Thanh toán
-                </a>
-
-                <a asp-controller="Cart" asp-action="Clear" class="btn-clear-cart">
-                    Xóa giỏ hàng
-                </a>
             </div>
-
         </div>
     }
 
+    @if (Model.SuggestedProducts.Any())
+    {
+        <section class="suggest-section">
+            <div class="suggest-header">
+                <div>
+                    <span class="suggest-badge">Gợi ý cho bạn</span>
+                    <h3>Có thể bạn cũng thích</h3>
+                    <p>Những sản phẩm công nghệ phù hợp để mua kèm.</p>
+                </div>
+            </div>
+
+            <div class="suggest-grid">
+                @foreach (var product in Model.SuggestedProducts)
+                {
+                    <div class="suggest-card">
+                        <a asp-controller="Product"
+                           asp-action="Display"
+                           asp-route-id="@product.Id"
+                           class="suggest-image-link">
+
+                            <div class="suggest-image-box">
+                                @if (!string.IsNullOrEmpty(product.ImageUrl))
+                                {
+                                    <img src="@product.ImageUrl"
+                                         alt="@product.Name"
+                                         class="suggest-image" />
+                                }
+                                else
+                                {
+                                    <div class="suggest-no-image">
+                                        No Image
+                                    </div>
+                                }
+
+                                <span class="suggest-label">Gợi ý</span>
+                            </div>
+                        </a>
+
+                        <div class="suggest-body">
+                            <h5 class="suggest-name">@product.Name</h5>
+
+                            <p class="suggest-price">
+                                @product.Price.ToString("N0") VNĐ
+                            </p>
+
+                            <div class="suggest-actions">
+                                <a asp-controller="Product"
+                                   asp-action="Display"
+                                   asp-route-id="@product.Id"
+                                   class="suggest-btn-detail">
+                                    Xem chi tiết
+                                </a>
+
+                                <form asp-controller="Cart"
+                                      asp-action="AddToCart"
+                                      method="post"
+                                      class="suggest-form">
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden" name="productId" value="@product.Id" />
+                                    <input type="hidden" name="quantity" value="1" />
+
+                                    <button type="submit" class="suggest-btn-cart">
+                                        🛒 Thêm giỏ
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    }
 </div>
